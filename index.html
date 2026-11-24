@@ -7,11 +7,13 @@
 <title>Karem Daiane Marcomini, Ph.D. | Senior AI &amp; Computer Vision Engineer</title>
 <meta name="description" content="Portfolio of Karem Daiane Marcomini, Ph.D. in Sciences: Senior AI and Computer Vision Engineer bridging academic research and industrial deep learning solutions.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Karem Daiane Marcomini, Ph.D. | Senior AI &amp; Computer Vision Engineer">
 <meta property="og:description" content="Senior AI and Computer Vision Engineer with over 10 years of experience. End-to-end deep learning pipelines, from data processing to production deployment.">
 <meta property="og:url" content="https://karemdm.github.io/">
 <meta property="og:image" content="https://karemdm.github.io/assets/karem.gif">
 <meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://karemdm.github.io/">
 <link rel="alternate" hreflang="en" href="https://karemdm.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/">
 <link rel="alternate" hreflang="x-default" href="https://karemdm.github.io/">
@@ -26,6 +28,7 @@ document.documentElement.dataset.theme=c;})();
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="#top">Karem Marcomini</a>
@@ -391,6 +394,7 @@ document.documentElement.dataset.theme=c;})();
   btns.forEach(function(b){b.addEventListener('click',function(){
     try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}
     apply(b.dataset.choice);
+    btns.forEach(function(x){if(x!==b)x.focus()});
   })});
   apply(root.dataset.theme||'light');
 })();

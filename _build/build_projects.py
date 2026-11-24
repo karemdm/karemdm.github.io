@@ -8,6 +8,7 @@ inline SVG so they follow the light/dark theme. Run from the repository root:
 import csv
 import html
 import importlib.util
+import struct
 import sys
 from pathlib import Path
 
@@ -18,11 +19,12 @@ UI = {
     "en": dict(projects="Projects", back="← All projects", code="View code on GitHub", how="How it works",
                results="Results", run="Run it", decisions="Design decisions", demo="Demo", next="Next project",
                copy="Copy", copied="Copied", theme=("Light theme", "Dark theme"), stack="Stack", lang_label="Color theme",
-               home="Home"),
+               home="Home", skip="Skip to content", crumbs="Breadcrumb", more="More projects", tabs="Operating system"),
     "pt": dict(projects="Projetos", back="← Todos os projetos", code="Ver código no GitHub", how="Como funciona",
                results="Resultados", run="Como rodar", decisions="Decisões de projeto", demo="Demonstração",
                next="Próximo projeto", copy="Copiar", copied="Copiado", theme=("Tema claro", "Tema escuro"), stack="Stack",
-               lang_label="Tema de cores", home="Início"),
+               lang_label="Tema de cores", home="Início", skip="Ir para o conteúdo", crumbs="Trilha de navegação",
+               more="Mais projetos", tabs="Sistema operacional"),
 }
 
 
@@ -30,14 +32,45 @@ def esc(s):
     return html.escape(s, quote=False)
 
 
+def attr(s):
+    """Escape a value for use inside a double-quoted HTML attribute."""
+    return html.escape(s, quote=True)
+
+
+def image_size(path):
+    """(width, height) of a JPEG or PNG file, read from its header; None if unknown."""
+    data = Path(path).read_bytes()
+    if data.startswith(bytes.fromhex("89504e470d0a1a0a")):
+        return struct.unpack(">II", data[16:24])
+    if data.startswith(bytes.fromhex("ffd8")):
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return w, h
+            i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+    return None
+
+
+# Approximate glyph advances (px) used to size the SVG boxes: IBM Plex Mono is 0.6 em wide, so 12 px text is 7.2 px per
+# character; the 15 px semibold title face averages about 8.8 px.
+MONO = 7.3
+TITLE = 9.0
+
+
 # ---------- inline SVG helpers ----------
 
 def svg_pipeline(steps, caption):
-    """steps: list of (title, detail lines). Horizontal boxes joined by arrows."""
+    """steps: list of (title, detail lines). Horizontal boxes joined by arrows; the box width fits the longest text."""
     n = len(steps)
-    bw, gap, h = 176, 34, 150
+    need = max([len(t) * TITLE for t, _ in steps] + [len(l) * MONO for _, ls in steps for l in ls])
+    bw, gap, h = max(176, int(need + 34)), 34, 150
     width = n * bw + (n - 1) * gap
-    out = ['<svg class="diagram" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, h + 10, esc(caption))]
+    out = ['<svg class="diagram" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, h + 10, attr(caption))]
     out.append('<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
                '<path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>')
     for i, (title, lines) in enumerate(steps):
@@ -57,41 +90,59 @@ def svg_pipeline(steps, caption):
 
 
 def svg_states(states, edges, caption):
-    """states: list of (name, color var, note). edges: list of (from, to, label, kind) kind in fwd/back."""
+    """states: list of (name, color var, note). edges: list of (from, to, label lines, kind), kind in fwd/back.
+
+    ``fwd`` edges join neighbouring states with a straight arrow; ``back`` edges are dashed arcs above the row. Arcs are
+    stacked by span (longest on top) and each one gets its own slot on the box, so no two arrows share a point.
+    """
     n = len(states)
-    bw, gap = 150, 92
-    width = n * bw + (n - 1) * gap
-    hgt = 250
-    y = 92
-    pos = {}
-    out = ['<svg class="diagram" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, hgt, esc(caption))]
+    names = [s[0] for s in states]
+    idx = {name: i for i, name in enumerate(names)}
+    bw = max(150, int(52 + 10.4 * max(len(s[0]) for s in states)))
+    fwd = [e for e in edges if e[3] == "fwd"]
+    back = [e for e in edges if e[3] != "fwd"]
+    gap = max(92, int(MONO * max([len(l) for e in fwd for l in e[2]] or [0]) + 16))
+    notes = max([len(s[2]) for s in states] or [0])
+    gap = max(gap, int(MONO * notes + 12 - bw))
+    pad = max(0, int(MONO * notes / 2 - bw / 2) + 4)  # a long note under the first or last box must not be clipped
+    width = n * bw + (n - 1) * gap + 2 * pad
+    spans = sorted({abs(idx[a] - idx[b]) for a, b, _, _ in back})
+    levels = len(spans)
+    y = 66 + 26 * max(levels - 1, 0)
+    hgt = y + 108
+    pos = {name: i * (bw + gap) for i, name in enumerate(names)}
+    out = ['<svg class="diagram" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (width, hgt, attr(caption))]
     out.append('<defs><marker id="sh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
                '<path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>')
-    for i, (name, color, note) in enumerate(states):
-        x = i * (bw + gap)
-        pos[name] = x
+    out.append('<g transform="translate(%d 0)">' % pad)
+    for name, color, note in states:
+        x = pos[name]
         out.append('<rect x="%d" y="%d" width="%d" height="56" rx="28" fill="var(--surface)" stroke="%s" stroke-width="2"/>' % (x + 1, y, bw - 2, color))
         out.append('<circle cx="%d" cy="%d" r="6" fill="%s"/>' % (x + 24, y + 28, color))
         out.append('<text x="%d" y="%d" class="d-title">%s</text>' % (x + 38, y + 33, esc(name)))
         if note:
             out.append('<text x="%d" y="%d" class="d-text" text-anchor="middle">%s</text>' % (x + bw // 2, y + 80, esc(note)))
-    back_level = 0
-    for a, b, label, kind in edges:
-        xa, xb = pos[a], pos[b]
-        if kind == "fwd":
-            x1, x2 = xa + bw, xb
-            out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>' % (x1 + 2, y + 28, x2 - 3, y + 28))
-            out.append('<text x="%d" y="%d" class="d-edge" text-anchor="middle">%s</text>' % ((x1 + x2) // 2, y - 10, esc(label[0])))
-            if len(label) > 1:
-                out.append('<text x="%d" y="%d" class="d-edge" text-anchor="middle">%s</text>' % ((x1 + x2) // 2, y + 2 - 26, esc(label[1])))
-        else:
-            back_level += 1
-            top = 44 if back_level == 1 else 18
-            x1, x2 = xa + bw // 2, xb + bw // 2
-            out.append('<path d="M%d %d V%d H%d V%d" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>'
-                       % (x1, y - 2, top, x2, y - 3))
-            out.append('<text x="%d" y="%d" class="d-edge" text-anchor="middle">%s</text>' % ((x1 + x2) // 2, top - 6, esc(label[0])))
-    out.append("</svg>")
+    for a, b, label, kind in fwd:
+        x1, x2 = pos[a] + bw, pos[b]
+        out.append('<line x1="%d" y1="%d" x2="%d" y2="%d" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>' % (x1 + 2, y + 28, x2 - 3, y + 28))
+        out.append('<text x="%d" y="%d" class="d-edge" text-anchor="middle">%s</text>' % ((x1 + x2) // 2, y - 10, esc(label[0])))
+        if len(label) > 1:
+            out.append('<text x="%d" y="%d" class="d-edge" text-anchor="middle">%s</text>' % ((x1 + x2) // 2, y - 24, esc(label[1])))
+    used = {}  # (state, side) -> arrows already attached on that side of the box
+
+    def slot(name, side):
+        k = used.get((name, side), 0)
+        used[(name, side)] = k + 1
+        return pos[name] + bw // 2 + side * (25 + 20 * k)
+
+    for a, b, label, _ in sorted(back, key=lambda e: -abs(idx[e[0]] - idx[e[1]])):
+        direction = 1 if idx[b] > idx[a] else -1
+        x1, x2 = slot(a, direction), slot(b, -direction)
+        top = y - 48 - 26 * spans.index(abs(idx[a] - idx[b]))
+        out.append('<path d="M%d %d V%d H%d V%d" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>'
+                   % (x1, y - 2, top, x2, y - 3))
+        out.append('<text x="%d" y="%d" class="d-edge" text-anchor="middle">%s</text>' % ((x1 + x2) // 2, top - 6, esc(label[0])))
+    out.append("</g></svg>")
     return "\n".join(out)
 
 
@@ -100,7 +151,7 @@ def svg_bars(items, caption, unit="", decimal="."):
     W, L, R, bh, gap = 900, 220, 70, 30, 14
     vmax = max(v for _, v, *_ in items) or 1
     H = len(items) * (bh + gap) + 10
-    out = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, H, esc(caption))]
+    out = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, H, attr(caption))]
     for i, (label, v, *rest) in enumerate(items):
         y = 5 + i * (bh + gap)
         w = (W - L - R) * v / vmax
@@ -120,7 +171,7 @@ def svg_trace(csv_path, cfg, caption, legend):
     W, H1, H2, L, R, TOP, GAP = 900, 170, 110, 46, 12, 14, 34
     x = lambda v: L + (W - L - R) * v / T
     colors = {"UPRIGHT": "var(--ok)", "FALLING": "var(--warn)", "FALLEN": "var(--accent)", "ALERT": "var(--accent)"}
-    out = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, TOP + H1 + GAP + H2 + 30, esc(caption))]
+    out = ['<svg class="chart" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, TOP + H1 + GAP + H2 + 30, attr(caption))]
     # state bands
     start = 0
     for i in range(1, len(rows) + 1):
@@ -172,7 +223,7 @@ def page(slug, P, lang, nxt):
     d = P[lang]
     depth = "../../" if lang == "en" else "../../../"
     home = depth if lang == "en" else depth + "pt/"
-    other = ("../../../pt/projects/%s/" % slug) if lang == "en" else ("../../../projects/%s/" % slug)
+    other = ("../../pt/projects/%s/" % slug) if lang == "en" else ("../../../projects/%s/" % slug)
     media = depth + "assets/projects/%s/" % slug
     canon = "https://karemdm.github.io/%sprojects/%s/" % ("" if lang == "en" else "pt/", slug)
     blocks = []
@@ -183,12 +234,22 @@ def page(slug, P, lang, nxt):
     for extra in d.get("extra_links", []):
         links += '<a class="button" href="%s" rel="noopener">%s</a>' % extra
 
-    video = ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s" autoplay muted loop playsinline preload="metadata" '
+    def video_size(poster):
+        size = image_size(ROOT / "assets" / "projects" / slug / poster)
+        return ' width="%d" height="%d"' % size if size else ""
+
+    video = ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s"%s autoplay muted loop playsinline preload="metadata" '
              'aria-label="%s"></video></div><figcaption>%s</figcaption></figure>'
-             % (media, P["video"], media, P["poster"], esc(d["video_alt"]), d["video_caption"]))
+             % (media, P["video"], media, P["poster"], video_size(P["poster"]), attr(d["video_alt"]), d["video_caption"]))
 
     sections = []
     n = 0
+    fig_n = 0
+
+    def fig(inner, caption):
+        nonlocal fig_n
+        fig_n += 1
+        return '<figure class="fig">%s<figcaption>Fig. %02d · %s</figcaption></figure>\n' % (inner, fig_n, caption)
 
     def section(label, title, body):
         nonlocal n
@@ -198,12 +259,12 @@ def page(slug, P, lang, nxt):
 
     # how it works
     body = "<p>%s</p>\n" % d["how_intro"]
-    body += '<figure class="fig"><div class="scroll-x">%s</div><figcaption>Fig. 01 · %s</figcaption></figure>\n' % (
-        svg_pipeline(d["pipeline"], d["pipeline_caption"]), d["pipeline_caption"])
+    body += fig('<div class="scroll-x" tabindex="0" role="region" aria-label="%s">%s</div>' % (
+        attr(d["pipeline_caption"]), svg_pipeline(d["pipeline"], d["pipeline_caption"])), d["pipeline_caption"])
     if "states" in d:
         body += "<p>%s</p>\n" % d["states_intro"]
-        body += '<figure class="fig"><div class="scroll-x">%s</div><figcaption>Fig. 02 · %s</figcaption></figure>\n' % (
-            svg_states(d["states"], d["edges"], d["states_caption"]), d["states_caption"])
+        body += fig('<div class="scroll-x" tabindex="0" role="region" aria-label="%s">%s</div>' % (
+            attr(d["states_caption"]), svg_states(d["states"], d["edges"], d["states_caption"])), d["states_caption"])
     if "features" in d:
         body += '<dl class="defs">%s</dl>\n' % "".join("<div><dt>%s</dt><dd>%s</dd></div>" % f for f in d["features"])
     section(u["how"], d["how_title"], body)
@@ -212,33 +273,31 @@ def page(slug, P, lang, nxt):
     body = ""
     if "bars" in d:
         body += "<p>%s</p>\n" % d["bars"]["intro"]
-        body += '<figure class="fig">%s<figcaption>Fig. 03 · %s</figcaption></figure>\n' % (
-            svg_bars(d["bars"]["items"], d["bars"]["caption"], decimal=d["bars"].get("decimal", ".")), d["bars"]["caption"])
+        body += fig(svg_bars(d["bars"]["items"], d["bars"]["caption"], decimal=d["bars"].get("decimal", ".")), d["bars"]["caption"])
     if "trace" in P:
         body += "<p>%s</p>\n" % d["trace_intro"]
-        body += '<figure class="fig">%s<figcaption>Fig. 03 · %s</figcaption></figure>\n' % (
-            svg_trace(ROOT / P["trace"]["csv"], P["trace"], d["trace_caption"], d["trace_legend"]), d["trace_caption"])
+        body += fig(svg_trace(ROOT / P["trace"]["csv"], P["trace"], d["trace_caption"], d["trace_legend"]), d["trace_caption"])
     if "frames" in P:
-        figs = "".join('<figure><img src="%s%s" alt="%s" loading="lazy" width="640" height="360"><figcaption>%s</figcaption></figure>'
-                       % (media, f, esc(c), c) for f, c in zip(P["frames"], d["frames"]))
+        figs = "".join('<figure><img src="%s%s" alt="%s" loading="lazy" decoding="async"%s><figcaption>%s</figcaption></figure>'
+                       % (media, f, attr(c), video_size(f), c) for f, c in zip(P["frames"], d["frames"]))
         body += '<div class="frames">%s</div>\n' % figs
     if "results_table" in d:
         head, rows = d["results_table"]
         body += '<div class="scroll-x"><table class="data-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>\n' % (
             "".join("<th>%s</th>" % h for h in head),
-            "".join("<tr>%s</tr>" % "".join('<td data-label="%s">%s</td>' % (h, c) for h, c in zip(head, r)) for r in rows))
+            "".join("<tr>%s</tr>" % "".join('<td data-label="%s">%s</td>' % (attr(h), c) for h, c in zip(head, r)) for r in rows))
     if "results_note" in d:
         body += '<p class="note">%s</p>\n' % d["results_note"]
     for extra, text in zip(P.get("more_demos", []), d.get("more_demos", [])):
         body += '<h3 class="sub">%s</h3>\n<p>%s</p>\n' % (text["title"], text["intro"])
-        body += ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s" muted loop playsinline preload="none" '
+        body += ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s"%s muted loop playsinline preload="none" '
                  'aria-label="%s"></video></div><figcaption>%s</figcaption></figure>\n'
-                 % (media, extra["video"], media, extra["poster"], esc(text["alt"]), text["caption"]))
+                 % (media, extra["video"], media, extra["poster"], video_size(extra["poster"]), attr(text["alt"]), text["caption"]))
         if "table" in text:
             head, rows = text["table"]
             body += '<div class="scroll-x"><table class="data-table"><thead><tr>%s</tr></thead><tbody>%s</tbody></table></div>\n' % (
                 "".join("<th>%s</th>" % h for h in head),
-                "".join("<tr>%s</tr>" % "".join('<td data-label="%s">%s</td>' % (h, c) for h, c in zip(head, r)) for r in rows))
+                "".join("<tr>%s</tr>" % "".join('<td data-label="%s">%s</td>' % (attr(h), c) for h, c in zip(head, r)) for r in rows))
         if "note" in text:
             body += '<p class="note">%s</p>\n' % text["note"]
     section(u["results"], d["results_title"], body)
@@ -249,11 +308,12 @@ def page(slug, P, lang, nxt):
         if not tabs:
             return ('<div class="terminal"><div class="terminal-bar"><span>%s</span><button type="button" class="copy" data-copy>%s</button></div>'
                     '<pre><code>%s</code></pre></div>' % (esc(title), u["copy"], esc(cmd)))
-        btns = "".join('<button type="button" role="tab" aria-selected="%s" data-tab="%d">%s</button>' % ("true" if i == 0 else "false", i, esc(k))
-                       for i, k in enumerate(tabs))
-        panes = "".join('<pre data-pane="%d"%s><code>%s</code></pre>' % (i, "" if i == 0 else " hidden", esc(v)) for i, v in enumerate(tabs.values()))
-        return ('<div class="terminal" data-tabs><div class="terminal-bar"><span>%s</span><span class="os-tabs" role="tablist">%s</span>'
-                '<button type="button" class="copy" data-copy>%s</button></div>%s</div>' % (esc(title), btns, u["copy"], panes))
+        btns = "".join('<button type="button" role="tab" id="tab-%d" aria-controls="pane-%d" aria-selected="%s" data-tab="%d">%s</button>'
+                       % (i, i, "true" if i == 0 else "false", i, esc(k)) for i, k in enumerate(tabs))
+        panes = "".join('<pre role="tabpanel" id="pane-%d" aria-labelledby="tab-%d" data-pane="%d"%s><code>%s</code></pre>'
+                        % (i, i, i, "" if i == 0 else " hidden", esc(v)) for i, v in enumerate(tabs.values()))
+        return ('<div class="terminal" data-tabs><div class="terminal-bar"><span>%s</span><span class="os-tabs" role="tablist" aria-label="%s">%s</span>'
+                '<button type="button" class="copy" data-copy>%s</button></div>%s</div>' % (esc(title), attr(u["tabs"]), btns, u["copy"], panes))
 
     cmds = "".join(terminal(*item) if len(item) == 3 else terminal(item[0], item[1]) for item in d["run"])
     section(u["run"], d["run_title"], cmds)
@@ -273,12 +333,15 @@ def page(slug, P, lang, nxt):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f3ec">
 <title>{esc(P['title'])} | Karem Marcomini</title>
-<meta name="description" content="{esc(d['summary'])}">
+<meta name="description" content="{attr(d['summary'])}">
+<link rel="canonical" href="{canon}">
 <meta property="og:type" content="article">
-<meta property="og:title" content="{esc(P['title'])} | Karem Marcomini">
-<meta property="og:description" content="{esc(d['summary'])}">
+<meta property="og:locale" content="{'en_US' if lang == 'en' else 'pt_BR'}">
+<meta property="og:title" content="{attr(P['title'])} | Karem Marcomini">
+<meta property="og:description" content="{attr(d['summary'])}">
 <meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://karemdm.github.io/assets/projects/{slug}/{P['poster']}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://karemdm.github.io/projects/{slug}/">
 <link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/projects/{slug}/">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
@@ -293,6 +356,7 @@ document.documentElement.dataset.theme=c;}})();
 <link rel="stylesheet" href="{depth}assets/project.css">
 </head>
 <body>
+<a class="skip-link" href="#main">{u['skip']}</a>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="{home}">Karem Marcomini</a>
@@ -307,8 +371,8 @@ document.documentElement.dataset.theme=c;}})();
     </div>
   </div>
 </header>
-<main class="container project">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="{home}">{u['home']}</a> / <a href="{home}#projects">{u['projects']}</a> / <span>{esc(P['title'])}</span></nav>
+<main id="main" class="container project">
+  <nav class="crumbs" aria-label="{u['crumbs']}"><a href="{home}">{u['home']}</a> / <a href="{home}#projects">{u['projects']}</a> / <span aria-current="page">{esc(P['title'])}</span></nav>
   <div class="p-hero">
     <p class="meta">{''.join('<span>%s</span>' % m for m in d['meta'])}</p>
     <h1>{esc(P['title'])}</h1>
@@ -319,7 +383,7 @@ document.documentElement.dataset.theme=c;}})();
   <dl class="stats">{stats}</dl>
   <ul class="chips p-stack" aria-label="{u['stack']}">{chips}</ul>
   {''.join(sections)}
-  <nav class="next-project"><a href="{home}#projects">{u['back']}</a>{nav_next}</nav>
+  <nav class="next-project" aria-label="{u['more']}"><a href="{home}#projects">{u['back']}</a>{nav_next}</nav>
 </main>
 <footer>
   <div class="container">
@@ -330,18 +394,34 @@ document.documentElement.dataset.theme=c;}})();
 (function(){{
   var root=document.documentElement,btns=document.querySelectorAll('.theme-switch button');
   function apply(c){{root.dataset.theme=c;btns.forEach(function(b){{b.setAttribute('aria-pressed',String(b.dataset.choice===c))}})}}
-  btns.forEach(function(b){{b.addEventListener('click',function(){{try{{localStorage.setItem('kdm.theme',b.dataset.choice)}}catch(e){{}}apply(b.dataset.choice)}})}});
+  btns.forEach(function(b){{b.addEventListener('click',function(){{try{{localStorage.setItem('kdm.theme',b.dataset.choice)}}catch(e){{}}apply(b.dataset.choice);
+    btns.forEach(function(x){{if(x!==b)x.focus()}})}})}});  /* the pressed button is hidden by CSS: keep keyboard focus on the visible one */
   apply(root.dataset.theme||'light');
   document.querySelectorAll('[data-copy]').forEach(function(b){{b.addEventListener('click',function(){{
     var code=b.closest('.terminal').querySelector('pre:not([hidden]) code').innerText;
     (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){{var t=b.textContent;b.textContent='{u['copied']}';setTimeout(function(){{b.textContent=t}},1400)}}).catch(function(){{}});
   }})}});
-  document.querySelectorAll('[data-tabs]').forEach(function(box){{box.querySelectorAll('[data-tab]').forEach(function(t){{t.addEventListener('click',function(){{
-    box.querySelectorAll('[data-tab]').forEach(function(x){{x.setAttribute('aria-selected',String(x===t))}});
-    box.querySelectorAll('[data-pane]').forEach(function(p){{p.hidden=p.dataset.pane!==t.dataset.tab}});
-  }})}})}});
+  document.querySelectorAll('[data-tabs]').forEach(function(box){{
+    var tabs=[].slice.call(box.querySelectorAll('[data-tab]'));
+    function select(t,focus){{
+      tabs.forEach(function(x){{x.setAttribute('aria-selected',String(x===t));x.tabIndex=x===t?0:-1}});
+      box.querySelectorAll('[data-pane]').forEach(function(p){{p.hidden=p.dataset.pane!==t.dataset.tab}});
+      if(focus)t.focus();
+    }}
+    tabs.forEach(function(t,i){{
+      t.tabIndex=i===0?0:-1;
+      t.addEventListener('click',function(){{select(t)}});
+      t.addEventListener('keydown',function(e){{
+        var j={{ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}}[e.key];
+        if(j===undefined)return;
+        e.preventDefault();select(tabs[(j+tabs.length)%tabs.length],true);
+      }});
+    }});
+  }});
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still)document.querySelectorAll('video').forEach(function(v){{v.removeAttribute('autoplay');v.pause();v.controls=true}});  /* no autoplay: the viewer starts it */
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){{es.forEach(function(e){{
-    if(e.target.tagName==='VIDEO'){{e.isIntersecting?e.target.play().catch(function(){{}}):e.target.pause()}}
+    if(e.target.tagName==='VIDEO'){{if(!still)e.isIntersecting?e.target.play().catch(function(){{}}):e.target.pause()}}
     else if(e.isIntersecting){{e.target.classList.add('is-seen');io.unobserve(e.target)}}
   }})}},{{threshold:.2}}):null;
   document.querySelectorAll('video,.fig,.frames figure,.stats div').forEach(function(el){{if(io){{if(el.tagName!=='VIDEO')el.classList.add('reveal');io.observe(el)}}}});
