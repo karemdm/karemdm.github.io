@@ -1,6 +1,6 @@
 /* project detail pages (loaded after site.css) */
-:root{--ok:#2f7d4f;--warn:#c27a12}
-:root[data-theme=dark]{--ok:#6fdc9f;--warn:#f0b955}
+:root{--ok:#2f7d4f;--warn:#a8650a;--bar-soft:#8a8779}
+:root[data-theme=dark]{--ok:#6fdc9f;--warn:#f0b955;--bar-soft:#6f747b}
 .project{padding-bottom:40px}
 .crumbs{font:12px var(--mono);color:var(--muted);padding:22px 0 0;text-transform:uppercase;letter-spacing:.06em}
 .crumbs a{color:var(--muted);text-decoration:none}
@@ -10,8 +10,11 @@
 .p-hero h1{max-width:none}
 .p-hero .lede{max-width:none}
 .demo{margin:0 0 28px}
-.demo-frame{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0e0f11;box-shadow:0 30px 80px -40px rgba(0,0,0,.45)}
+.demo-frame{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#0e0f11;box-shadow:0 30px 80px -40px rgba(0,0,0,.45)}
 .demo video{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#0e0f11}
+.vid-toggle{position:absolute;right:10px;bottom:10px;font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:#fff;background:rgba(14,15,17,.82);border:1px solid rgba(255,255,255,.55);border-radius:3px;padding:7px 12px;min-height:32px;cursor:pointer}
+.vid-toggle:hover{background:#000}
+.vid-toggle:focus-visible{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 0 4px var(--accent)}
 .demo figcaption,.fig figcaption,.frames figcaption{font:12px var(--mono);color:var(--muted);margin-top:10px}
 .p-stack{margin:22px 0 8px}
 .fig{margin:24px 0;border:1px solid var(--line);border-radius:4px;background:var(--surface);padding:18px}

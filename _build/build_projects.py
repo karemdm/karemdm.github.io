@@ -238,7 +238,7 @@ def page(slug, P, lang, nxt):
         size = image_size(ROOT / "assets" / "projects" / slug / poster)
         return ' width="%d" height="%d"' % size if size else ""
 
-    video = ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s"%s autoplay muted loop playsinline preload="metadata" '
+    video = ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s"%s controls muted loop playsinline preload="metadata" '
              'aria-label="%s"></video></div><figcaption>%s</figcaption></figure>'
              % (media, P["video"], media, P["poster"], video_size(P["poster"]), attr(d["video_alt"]), d["video_caption"]))
 
@@ -290,7 +290,7 @@ def page(slug, P, lang, nxt):
         body += '<p class="note">%s</p>\n' % d["results_note"]
     for extra, text in zip(P.get("more_demos", []), d.get("more_demos", [])):
         body += '<h3 class="sub">%s</h3>\n<p>%s</p>\n' % (text["title"], text["intro"])
-        body += ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s"%s muted loop playsinline preload="none" '
+        body += ('<figure class="demo"><div class="demo-frame"><video src="%s%s" poster="%s%s"%s controls muted loop playsinline preload="none" '
                  'aria-label="%s"></video></div><figcaption>%s</figcaption></figure>\n'
                  % (media, extra["video"], media, extra["poster"], video_size(extra["poster"]), attr(text["alt"]), text["caption"]))
         if "table" in text:
@@ -345,9 +345,8 @@ def page(slug, P, lang, nxt):
 <link rel="alternate" hreflang="en" href="https://karemdm.github.io/projects/{slug}/">
 <link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/projects/{slug}/">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="{depth}assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{depth}assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function(){{var c='light';try{{c=localStorage.getItem('kdm.theme')==='dark'?'dark':'light'}}catch(e){{}}
 document.documentElement.dataset.theme=c;}})();
@@ -419,10 +418,20 @@ document.documentElement.dataset.theme=c;}})();
     }});
   }});
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(still)document.querySelectorAll('video').forEach(function(v){{v.removeAttribute('autoplay');v.pause();v.controls=true}});  /* no autoplay: the viewer starts it */
+  var pt=document.documentElement.lang.indexOf('pt')===0?['Pausar vídeo','Reproduzir vídeo','Pausar','Reproduzir']:['Pause video','Play video','Pause','Play'];
+  document.querySelectorAll('video').forEach(function(v){{
+    v.removeAttribute('autoplay');
+    if(!still)v.controls=false;  /* reduced motion keeps the native controls and never autoplays */
+    var b=document.createElement('button');b.type='button';b.className='vid-toggle';
+    function sync(){{var p=v.paused;b.textContent=p?pt[3]:pt[2];b.setAttribute('aria-label',p?pt[1]:pt[0])}}
+    b.addEventListener('click',function(){{if(v.paused){{v.dataset.manual='';v.play().catch(function(){{}})}}else{{v.dataset.manual='paused';v.pause()}}}});
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+    v.parentNode.appendChild(b);
+  }});
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){{es.forEach(function(e){{
-    if(e.target.tagName==='VIDEO'){{if(!still)e.isIntersecting?e.target.play().catch(function(){{}}):e.target.pause()}}
-    else if(e.isIntersecting){{e.target.classList.add('is-seen');io.unobserve(e.target)}}
+    var v=e.target;
+    if(v.tagName==='VIDEO'){{if(!still){{if(e.isIntersecting){{if(v.dataset.manual!=='paused')v.play().catch(function(){{}})}}else v.pause()}}}}
+    else if(e.isIntersecting){{v.classList.add('is-seen');io.unobserve(v)}}
   }})}},{{threshold:.2}}):null;
   document.querySelectorAll('video,.fig,.frames figure,.stats div').forEach(function(el){{if(io){{if(el.tagName!=='VIDEO')el.classList.add('reveal');io.observe(el)}}}});
 }})();
