@@ -80,6 +80,7 @@ p{margin:0 0 14px}
 .card ul{margin:10px 0 0;padding-left:20px}
 .card li{margin-bottom:8px}
 .card li::marker{color:var(--accent)}
+.card ul.chips{padding:0}.card .chips li{margin-bottom:0}  /* chips inside cards: no list indent or item spacing */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 .grid .card{display:flex;flex-direction:column;margin:0;transition:border-color .2s}
 .grid .card:hover{border-color:var(--accent)}

@@ -251,6 +251,9 @@ def page(slug, P, lang, nxt):
         fig_n += 1
         return '<figure class="fig">%s<figcaption>Fig. %02d · %s</figcaption></figure>\n' % (inner, fig_n, caption)
 
+    def scroll(svg, caption):
+        return '<div class="scroll-x" tabindex="0" role="region" aria-label="%s">%s</div>' % (attr(caption), svg)
+
     def section(label, title, body):
         nonlocal n
         n += 1
@@ -273,10 +276,10 @@ def page(slug, P, lang, nxt):
     body = ""
     if "bars" in d:
         body += "<p>%s</p>\n" % d["bars"]["intro"]
-        body += fig(svg_bars(d["bars"]["items"], d["bars"]["caption"], decimal=d["bars"].get("decimal", ".")), d["bars"]["caption"])
+        body += fig(scroll(svg_bars(d["bars"]["items"], d["bars"]["caption"], decimal=d["bars"].get("decimal", ".")), d["bars"]["caption"]), d["bars"]["caption"])
     if "trace" in P:
         body += "<p>%s</p>\n" % d["trace_intro"]
-        body += fig(svg_trace(ROOT / P["trace"]["csv"], P["trace"], d["trace_caption"], d["trace_legend"]), d["trace_caption"])
+        body += fig(scroll(svg_trace(ROOT / P["trace"]["csv"], P["trace"], d["trace_caption"], d["trace_legend"]), d["trace_caption"]), d["trace_caption"])
     if "frames" in P:
         figs = "".join('<figure><img src="%s%s" alt="%s" loading="lazy" decoding="async"%s><figcaption>%s</figcaption></figure>'
                        % (media, f, attr(c), video_size(f), c) for f, c in zip(P["frames"], d["frames"]))
