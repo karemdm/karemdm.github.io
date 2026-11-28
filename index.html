@@ -233,7 +233,7 @@ document.documentElement.dataset.theme=c;})();
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Video analytics</span><span>CLI</span></p>
           <h3>Small Person Pose (YOLOv8)</h3>
-          <p>Experiments in detecting small people and estimating their pose in high-resolution video using YOLOv8. It compares overlapping sliding-window inference with NMS merging and a detect-then-crop two-stage approach, with optional SORT tracking.</p>
+          <p>Experiments in detecting small people and estimating their pose in high-resolution video using YOLOv8. It compares overlapping sliding-window inference with NMS merging and a detect-then-crop two-stage approach, with optional SORT tracking. On a dense night crossing filmed from above, plain YOLOv8n-pose finds almost no one; tiling finds about 15 people per frame, and the two-stage pipeline about 50 (about 100 with a larger detector input).</p>
           <figure class="flow"><figcaption>Fig. 08 · pipeline</figcaption><ol><li>High-res video</li><li>Sliding window / crop</li><li>YOLOv8 pose</li><li>NMS merge</li><li>SORT tracks</li></ol></figure>
           <ul class="chips"><li>Python</li><li>PyTorch</li><li>Ultralytics YOLOv8</li><li>SAHI</li><li>OpenCV</li><li>NumPy</li><li>SORT</li><li>FilterPy</li></ul>
           <a class="link" href="https://github.com/karemdm/small-person-pose-yolov8" rel="noopener">View code &rarr;</a>
