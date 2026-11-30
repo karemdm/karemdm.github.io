@@ -1,0 +1,82 @@
+{
+ "output": "C:/Users/KAREMDAIANEMARCOMINI/Desktop/portfolio-demos/recordings/proximity-raw.mkv",
+ "stage": [
+  240,
+  40,
+  1440,
+  1080
+ ],
+ "fps": 20,
+ "backdrop": "#1b1c1e",
+ "consoles": [
+  {
+   "title": "proximity",
+   "cwd": "C:\\Users\\KAREMDAIANEMARCOMINI\\Desktop\\portfolio-demos\\pedestrian-vehicle-proximity-alert",
+   "rect": [
+    0,
+    840,
+    1440,
+    240
+   ],
+   "color": "0F",
+   "prompt": "pedestrian-vehicle-proximity-alert",
+   "init": "call ..\\.venv-video\\Scripts\\activate.bat"
+  }
+ ],
+ "steps": [
+  {
+   "do": "sleep",
+   "s": 1.0
+  },
+  {
+   "do": "type",
+   "console": "proximity",
+   "label": "run",
+   "text": "proximity-alert -i samples\\abbey_road_25s.mp4 -o outputs\\abbey_road_demo.mp4 --model weights\\yolo26m.pt --frame-step 2"
+  },
+  {
+   "do": "window",
+   "title": "Proximity Alert",
+   "rect": [
+    0,
+    0,
+    1440,
+    840
+   ],
+   "timeout": 600
+  },
+  {
+   "do": "mark",
+   "name": "preview"
+  },
+  {
+   "do": "sleep",
+   "s": 150
+  },
+  {
+   "do": "key",
+   "title": "Proximity Alert",
+   "key": "q"
+  },
+  {
+   "do": "wait_gone",
+   "title": "Proximity Alert",
+   "timeout": 120
+  },
+  {
+   "do": "sleep",
+   "s": 1.5
+  },
+  {
+   "do": "type",
+   "console": "proximity",
+   "label": "list",
+   "text": "dir /b outputs"
+  },
+  {
+   "do": "sleep",
+   "s": 3.0
+  }
+ ],
+ "tail": 1.5
+}

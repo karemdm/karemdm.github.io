@@ -1,0 +1,82 @@
+{
+ "output": "C:/Users/KAREMDAIANEMARCOMINI/Desktop/portfolio-demos/recordings/crowd-raw.mkv",
+ "stage": [
+  240,
+  40,
+  1440,
+  1080
+ ],
+ "fps": 20,
+ "backdrop": "#1b1c1e",
+ "consoles": [
+  {
+   "title": "crowd",
+   "cwd": "C:\\Users\\KAREMDAIANEMARCOMINI\\Desktop\\portfolio-demos\\crowd-heatmap-analytics",
+   "rect": [
+    0,
+    840,
+    1440,
+    240
+   ],
+   "color": "0F",
+   "prompt": "crowd-heatmap-analytics",
+   "init": "call ..\\.venv-video\\Scripts\\activate.bat"
+  }
+ ],
+ "steps": [
+  {
+   "do": "sleep",
+   "s": 1.0
+  },
+  {
+   "do": "type",
+   "console": "crowd",
+   "label": "run",
+   "text": "crowd-heatmap -i samples\\abbey_road_day_20s.mp4 -o outputs\\abbey_road_day_demo.mp4 --model weights\\yolo26m.pt --imgsz 1280"
+  },
+  {
+   "do": "window",
+   "title": "Tracking & Heatmap",
+   "rect": [
+    0,
+    0,
+    1440,
+    840
+   ],
+   "timeout": 600
+  },
+  {
+   "do": "mark",
+   "name": "preview"
+  },
+  {
+   "do": "sleep",
+   "s": 150
+  },
+  {
+   "do": "key",
+   "title": "Tracking & Heatmap",
+   "key": "q"
+  },
+  {
+   "do": "wait_gone",
+   "title": "Tracking & Heatmap",
+   "timeout": 120
+  },
+  {
+   "do": "sleep",
+   "s": 1.5
+  },
+  {
+   "do": "type",
+   "console": "crowd",
+   "label": "list",
+   "text": "dir /b outputs"
+  },
+  {
+   "do": "sleep",
+   "s": 3.0
+  }
+ ],
+ "tail": 1.5
+}

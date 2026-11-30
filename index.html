@@ -200,27 +200,27 @@ document.documentElement.dataset.theme=c;})();
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Video analytics</span><span>Desktop setup · CLI</span></p>
-          <h3>Pedestrian-Vehicle Proximity Alert</h3>
+          <h3><a class="card-title" href="projects/pedestrian-vehicle-proximity-alert/">Pedestrian-Vehicle Proximity Alert</a></h3>
           <p>Raises alerts when pedestrians get close to cars, buses or trucks in video. It combines YOLO tracking with Depth Anything V2 monocular depth: a 2D distance gate scaled by person height, a relative depth gate, a time-window vote per person, and filtering of cyclists, motorcyclists and people inside vehicles.</p>
-          <figure class="flow"><figcaption>Fig. 04 · pipeline</figcaption><ol><li>Video</li><li>YOLO tracking</li><li>Depth Anything V2</li><li>2D + depth gates</li><li>Time-window vote</li><li>Proximity alert</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 04 · pipeline</figcaption><ol><li>Video</li><li>YOLO tracking + Depth Anything V2</li><li>Rider and occupant filter</li><li>2D + depth gates</li><li>Time-window vote</li><li>Proximity alert</li></ol></figure>
           <ul class="chips"><li>Python</li><li>Ultralytics YOLO</li><li>Depth Anything V2</li><li>Transformers</li><li>OpenCV</li><li>Tkinter</li></ul>
-          <a class="link" href="https://github.com/karemdm/pedestrian-vehicle-proximity-alert" rel="noopener">View code &rarr;</a>
+          <p class="links"><a class="link" href="projects/pedestrian-vehicle-proximity-alert/">Project page →</a><a class="link" href="https://github.com/karemdm/pedestrian-vehicle-proximity-alert" rel="noopener">View code &rarr;</a></p>
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Video analytics</span><span>Desktop launcher · CLI</span></p>
-          <h3>Directional Line-Crossing Counter</h3>
+          <h3><a class="card-title" href="projects/directional-line-crossing-counter/">Directional Line-Crossing Counter</a></h3>
           <p>Counts people and vehicles that cross lines drawn by the user on the video, separated by direction (IN/OUT). Crossings use a strict segment-intersection test on tracked trajectories, each ID is counted once per line, and faces can optionally be blurred in the output.</p>
-          <figure class="flow"><figcaption>Fig. 05 · pipeline</figcaption><ol><li>Video + drawn lines</li><li>YOLOv8 + BoT-SORT</li><li>Segment intersection</li><li>IN / OUT counts</li><li>Optional face blur</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 05 · pipeline</figcaption><ol><li>Video + drawn lines</li><li>YOLOv8 + BoT-SORT</li><li>Optional face blur</li><li>Segment intersection</li><li>IN / OUT counts</li></ol></figure>
           <ul class="chips"><li>Python</li><li>Ultralytics YOLOv8</li><li>BoT-SORT</li><li>OpenCV</li><li>Tkinter</li></ul>
-          <a class="link" href="https://github.com/karemdm/directional-line-crossing-counter" rel="noopener">View code &rarr;</a>
+          <p class="links"><a class="link" href="projects/directional-line-crossing-counter/">Project page →</a><a class="link" href="https://github.com/karemdm/directional-line-crossing-counter" rel="noopener">View code &rarr;</a></p>
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Video analytics</span><span>CLI</span></p>
-          <h3>Crowd Heatmap Analytics</h3>
+          <h3><a class="card-title" href="projects/crowd-heatmap-analytics/">Crowd Heatmap Analytics</a></h3>
           <p>Builds a decaying spatial heatmap of where people walk, side by side with the tracking view, and reports current occupancy, peak occupancy and the number of unique track IDs. Useful for studying flow and hotspots in public spaces.</p>
-          <figure class="flow"><figcaption>Fig. 06 · pipeline</figcaption><ol><li>Video</li><li>YOLO + ByteTrack</li><li>Decaying heatmap</li><li>Occupancy &amp; peaks</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 06 · pipeline</figcaption><ol><li>Video</li><li>YOLO + ByteTrack</li><li>Decaying heatmap</li><li>Occupancy &amp; peaks</li><li>Side-by-side video</li></ol></figure>
           <ul class="chips"><li>Python</li><li>Ultralytics YOLO</li><li>ByteTrack</li><li>OpenCV</li><li>NumPy</li></ul>
-          <a class="link" href="https://github.com/karemdm/crowd-heatmap-analytics" rel="noopener">View code &rarr;</a>
+          <p class="links"><a class="link" href="projects/crowd-heatmap-analytics/">Project page →</a><a class="link" href="https://github.com/karemdm/crowd-heatmap-analytics" rel="noopener">View code &rarr;</a></p>
         </article>
         <article class="card" data-cat="medical">
           <p class="card-meta"><span>Medical imaging</span><span>Jupyter notebooks</span></p>

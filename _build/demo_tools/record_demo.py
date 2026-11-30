@@ -70,12 +70,18 @@ def main(cfg_path):
         marks.append({"name": name, "t": round(time.time() - t0, 2)})
 
     # backdrop window so nothing else shows inside the stage
+    # keep the display on (and avoid the idle lock) while recording
+    ctypes.windll.kernel32.SetThreadExecutionState(0x80000000 | 0x00000002 | 0x00000001)
+    # A mouse parked in a screen corner would trip the pyautogui fail-safe on the first step.
+    pyautogui.FAILSAFE = False
+    pyautogui.moveTo(sx + sw + 100, sy + sh // 2)  # off the stage, so the cursor is not recorded
+    pyautogui.FAILSAFE = True
     backdrop = subprocess.Popen([sys.executable, str(Path(__file__).with_name("backdrop.py")), str(sx), str(sy), str(sw), str(sh), cfg.get("backdrop", "#1b1c1e")])
     time.sleep(1.0)
 
     consoles = {}
     for c in cfg["consoles"]:
-        subprocess.Popen(["cmd", "/k", "title %s& prompt %s$G$S& color %s& %scls" % (c["title"], c.get("prompt", c["title"]), c.get("color", "0F"), (c["init"] + "& ") if c.get("init") else "")],
+        subprocess.Popen(["conhost.exe", "cmd", "/k", "title %s& prompt %s$G$S& color %s& %scls" % (c["title"], c.get("prompt", c["title"]), c.get("color", "0F"), (c["init"] + "& ") if c.get("init") else "")],
                          cwd=c["cwd"], creationflags=subprocess.CREATE_NEW_CONSOLE)
         win = find(c["title"], 20)
         x, y, w, h = c["rect"]
@@ -112,9 +118,18 @@ def main(cfg_path):
                   time.sleep(0.3)
               mark("gone:" + step["title"])
           elif kind == "sleep":
-              time.sleep(step["s"])
+              end = time.time() + step["s"]
+              while time.time() < end:
+                  time.sleep(min(30.0, max(0.0, end - time.time())))
+                  # F15 counts as user activity, so the session does not lock, and no app reacts to it.
+                  pyautogui.press("f15")
           elif kind == "mark":
               mark(step["name"])
+          elif kind == "key":
+              win = find(step["title"], step.get("timeout", 60))
+              focus(win)
+              pyautogui.press(step["key"])
+              mark("key:" + step["key"])
           elif kind == "click":
               pyautogui.click(sx + step["x"], sy + step["y"])
               mark("click:" + step.get("label", ""))
