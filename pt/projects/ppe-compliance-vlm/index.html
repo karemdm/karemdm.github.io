@@ -52,12 +52,12 @@ document.documentElement.dataset.theme=c;})();
   <ul class="chips p-stack" aria-label="Stack"><li>Python</li><li>Ultralytics YOLOv8 / YOLO26</li><li>ByteTrack</li><li>Re-ID</li><li>SmolVLM / Idefics2</li><li>Transformers</li><li>Streamlit</li><li>OpenCV</li></ul>
   <section class="section" id="s1"><div class="section-label">Como funciona</div><div>
 <h2><span class="sec-n">01</span>Das detecções a uma decisão por trabalhador</h2>
-<p>Dois detectores rodam em cada quadro: um encontra as pessoas e o outro encontra os itens de EPI como usados ou ausentes. Cada item é atribuído à pessoa cuja caixa ele sobrepõe, então o sistema raciocina por trabalhador e não por caixa. A re-identificação mantém o mesmo id quando alguém sai e volta.</p>
-<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 1226 160" role="img" aria-label="Pipeline de processamento, do quadro ao relatório por trabalhador">
+<p>Dois detectores rodam em cada frame: um encontra as pessoas e o outro encontra os itens de EPI como usados ou ausentes. Cada item é atribuído à pessoa cuja caixa ele sobrepõe, então o sistema raciocina por trabalhador e não por caixa. A re-identificação mantém o mesmo id quando alguém sai e volta.</p>
+<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 1226 160" role="img" aria-label="Pipeline de processamento, do frame ao relatório por trabalhador">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
 <rect x="1" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
 <text x="14" y="30" class="d-num">01</text>
-<text x="14" y="54" class="d-title">Quadro do vídeo</text>
+<text x="14" y="54" class="d-title">Frame do vídeo</text>
 <text x="14" y="78" class="d-text">upload no app</text>
 <text x="14" y="96" class="d-text">ou CLI sem interface</text>
 <line x1="178" y1="75" x2="207" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
@@ -90,8 +90,8 @@ document.documentElement.dataset.theme=c;})();
 <text x="1064" y="54" class="d-title">Relatórios + VLM</text>
 <text x="1064" y="78" class="d-text">cartão por pessoa</text>
 <text x="1064" y="96" class="d-text">SmolVLM / Idefics2</text>
-</svg></div><figcaption>Fig. 01 · Pipeline de processamento, do quadro ao relatório por trabalhador</figcaption></figure>
-<p>Quadros isolados são ruidosos, então a caixa do trabalhador nunca os segue diretamente. Para cada item de EPI, os últimos 3 segundos são lidos como usado, ausente ou desconhecido, e o estado só muda quando 60% dos quadros informativos concordam; quadros desconhecidos nunca o viram.</p>
+</svg></div><figcaption>Fig. 01 · Pipeline de processamento, do frame ao relatório por trabalhador</figcaption></figure>
+<p>Frames isolados são ruidosos, então a caixa do trabalhador nunca os segue diretamente. Para cada item de EPI, os últimos 3 segundos são lidos como usado, ausente ou desconhecido, e o estado só muda quando 60% dos frames informativos concordam; frames desconhecidos nunca o viram.</p>
 <figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 634 250" role="img" aria-label="Estado por trabalhador e por item, com os limiares padrão">
 <defs><marker id="sh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
 <rect x="1" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>
@@ -117,7 +117,7 @@ document.documentElement.dataset.theme=c;})();
 <path d="M75 90 V18 H559 V89" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>
 <text x="317" y="12" class="d-edge" text-anchor="middle">≥ 60% ausente</text>
 </svg></div><figcaption>Fig. 02 · Estado por trabalhador e por item, com os limiares padrão</figcaption></figure>
-<dl class="defs"><div><dt>Associação</dt><dd>Uma caixa de EPI pertence à pessoa que ela mais sobrepõe (interseção sobre a menor caixa ≥ 0,05).</dd></div><div><dt>Re-identificação</dt><dd>Uma trilha nova é comparada por aparência com todas as pessoas já vistas; acima de 0,85 o id antigo é mantido.</dd></div><div><dt>Consolidação</dt><dd>Os relatórios só incluem trabalhadores vistos ao menos 3 vezes e com a violação em ao menos 10% dos quadros.</dd></div></dl>
+<dl class="defs"><div><dt>Associação</dt><dd>Uma caixa de EPI pertence à pessoa que ela mais sobrepõe (interseção sobre a menor caixa ≥ 0,05).</dd></div><div><dt>Re-identificação</dt><dd>Uma trilha nova é comparada por aparência com todas as pessoas já vistas; acima de 0,85 o id antigo é mantido.</dd></div><div><dt>Consolidação</dt><dd>Os relatórios só incluem trabalhadores vistos ao menos 3 vezes e com a violação em ao menos 10% dos frames.</dd></div></dl>
 
 </div></section><section class="section" id="s2"><div class="section-label">Resultados</div><div>
 <h2><span class="sec-n">02</span>O que ele encontra em vídeos reais de obra</h2>
@@ -138,7 +138,7 @@ document.documentElement.dataset.theme=c;})();
 <p class="note">Imagens: clipes do Pexels listados no repositório. As respostas do VLM são saídas de modelo, então os cartões de relatório são para revisão humana.</p>
 <h3 class="sub">Dupla checagem pelo VLM</h3>
 <p>Nesta demo renderizada, o vídeo congela na primeira vez que um trabalhador tem a violação confirmada: o recorte é ampliado, o SmolVLM-500M roda nele na CPU e a resposta aparece antes de o vídeo continuar.</p>
-<figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/ppe-compliance-vlm/demo-vlm.mp4" poster="../../../assets/projects/ppe-compliance-vlm/demo-vlm.jpg" muted loop playsinline preload="none" aria-label="Demo renderizada: o quadro escurece, o trabalhador sinalizado fica destacado em amarelo e um painel lateral mostra o recorte, a violação e a resposta do VLM."></video></div><figcaption>Gerada com scripts/make_demo_video.py; o tempo real do VLM aparece na tela e a espera foi encurtada.</figcaption></figure>
+<figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/ppe-compliance-vlm/demo-vlm.mp4" poster="../../../assets/projects/ppe-compliance-vlm/demo-vlm.jpg" muted loop playsinline preload="none" aria-label="Demo renderizada: o frame escurece, o trabalhador sinalizado fica destacado em amarelo e um painel lateral mostra o recorte, a violação e a resposta do VLM."></video></div><figcaption>Gerada com scripts/make_demo_video.py; o tempo real do VLM aparece na tela e a espera foi encurtada.</figcaption></figure>
 
 </div></section><section class="section" id="s3"><div class="section-label">Como rodar</div><div>
 <h2><span class="sec-n">03</span>Três passos para testar</h2>
@@ -160,7 +160,7 @@ pip install -r requirements.txt
 pip install -e .</code></pre></div><div class="terminal"><div class="terminal-bar"><span>app Streamlit</span><button type="button" class="copy" data-copy>Copiar</button></div><pre><code>ppe-compliance --vlm-model HuggingFaceTB/SmolVLM-500M-Instruct</code></pre></div><div class="terminal"><div class="terminal-bar"><span>relatório sem interface</span><button type="button" class="copy" data-copy>Copiar</button></div><pre><code>ppe-compliance analyze --input samples/construction_site.mp4 --output outputs/report.json --save-video outputs/construction_site.mp4 --no-vlm</code></pre></div>
 </div></section><section class="section" id="s4"><div class="section-label">Decisões de projeto</div><div>
 <h2><span class="sec-n">04</span>Por que foi construído assim</h2>
-<div class="grid"><article class="card"><h3>Um voto, não um quadro</h3><p>Detectores de EPI piscam. Uma maioria de 3 segundos com histerese elimina as caixas vermelhas piscando que tornam sistemas quadro a quadro inviáveis num monitor.</p></article><article class="card"><h3>Pessoas primeiro</h3><p>Associar o EPI a quem o usa dá uma decisão e um relatório por trabalhador, que é o que o técnico de segurança precisa.</p></article><article class="card"><h3>Re-identificação</h3><p>Trabalhadores saem do quadro e voltam. Uma galeria de aparência mantém o id, então uma pessoa vira um relatório e não cinco.</p></article><article class="card"><h3>VLM como segunda opinião</h3><p>O modelo visão-linguagem escreve uma frase curta e legível a partir do recorte. Ele só roda nos casos confirmados, então continua viável até em CPU.</p></article><article class="card"><h3>Detectores intercambiáveis</h3><p>SafetyVision (YOLOv8s, 13 classes) ou CHD (YOLO26-L); a lista de infrações se adapta ao modelo escolhido.</p></article><article class="card"><h3>Reexecução rápida</h3><p>O app guarda o vídeo processado em cache, então mudar o filtro de infrações reseleciona os relatórios na hora.</p></article></div>
+<div class="grid"><article class="card"><h3>Um voto, não um frame</h3><p>Detectores de EPI piscam. Uma maioria de 3 segundos com histerese elimina as caixas vermelhas piscando que tornam sistemas frame a frame inviáveis num monitor.</p></article><article class="card"><h3>Pessoas primeiro</h3><p>Associar o EPI a quem o usa dá uma decisão e um relatório por trabalhador, que é o que o técnico de segurança precisa.</p></article><article class="card"><h3>Re-identificação</h3><p>Trabalhadores saem do frame e voltam. Uma galeria de aparência mantém o id, então uma pessoa vira um relatório e não cinco.</p></article><article class="card"><h3>VLM como segunda opinião</h3><p>O modelo visão-linguagem escreve uma frase curta e legível a partir do recorte. Ele só roda nos casos confirmados, então continua viável até em CPU.</p></article><article class="card"><h3>Detectores intercambiáveis</h3><p>SafetyVision (YOLOv8s, 13 classes) ou CHD (YOLO26-L); a lista de infrações se adapta ao modelo escolhido.</p></article><article class="card"><h3>Reexecução rápida</h3><p>O app guarda o vídeo processado em cache, então mudar o filtro de infrações reseleciona os relatórios na hora.</p></article></div>
 </div></section>
   <nav class="next-project"><a href="../../../pt/#projects">← Todos os projetos</a><a href="../fall-detection-alert/">Próximo projeto: Fall Detection Alert →</a></nav>
 </main>
