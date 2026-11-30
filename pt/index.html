@@ -233,19 +233,19 @@ document.documentElement.dataset.theme=c;})();
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Análise de vídeo</span><span>CLI</span></p>
-          <h3>Small Person Pose (YOLOv8)</h3>
+          <h3><a class="card-title" href="projects/small-person-pose-yolov8/">Small Person Pose (YOLOv8)</a></h3>
           <p>Experimentos de detecção de pessoas pequenas e estimativa de sua pose em vídeo de alta resolução com YOLOv8. Compara a inferência por janela deslizante com sobreposição e fusão por NMS a uma abordagem em dois estágios de detectar e depois recortar, com rastreamento SORT opcional. Num cruzamento lotado à noite, filmado do alto, o YOLOv8n-pose sozinho quase não encontra ninguém; a janela deslizante encontra cerca de 15 pessoas por frame, e os dois estágios cerca de 50 (cerca de 100 com o detector em resolução maior).</p>
-          <figure class="flow"><figcaption>Fig. 08 · pipeline</figcaption><ol><li>Vídeo de alta resolução</li><li>Janela deslizante / recorte</li><li>YOLOv8 pose</li><li>Fusão por NMS</li><li>Trilhas SORT</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 08 · pipeline</figcaption><ol><li>Vídeo de alta resolução</li><li>Tiles, ou detector + crops</li><li>YOLOv8 pose por tile ou crop</li><li>Junção no frame</li><li>Esqueletos (+ IDs SORT)</li></ol></figure>
           <ul class="chips"><li>Python</li><li>PyTorch</li><li>Ultralytics YOLOv8</li><li>SAHI</li><li>OpenCV</li><li>NumPy</li><li>SORT</li><li>FilterPy</li></ul>
-          <a class="link" href="https://github.com/karemdm/small-person-pose-yolov8" rel="noopener">Ver código &rarr;</a>
+          <p class="links"><a class="link" href="projects/small-person-pose-yolov8/">Página do projeto →</a><a class="link" href="https://github.com/karemdm/small-person-pose-yolov8" rel="noopener">Ver código &rarr;</a></p>
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Análise de vídeo</span><span>CLI</span></p>
-          <h3>YOLO + OpenCV Tracking</h3>
+          <h3><a class="card-title" href="projects/yolo-opencv-tracking/">YOLO + OpenCV Tracking</a></h3>
           <p>Uma ferramenta Python que detecta pessoas em vídeo com um modelo Ultralytics YOLO e as acompanha entre frames usando um de sete rastreadores do OpenCV. As detecções são associadas às trilhas pelo IoU das caixas delimitadoras, e o vídeo de saída mostra cada trilha com um ID persistente. Os limiares e o tempo de vida das trilhas são expostos como argumentos de linha de comando. Num trecho de 20 segundos de uma faixa de pedestres movimentada, desenha cerca de 11 pessoas rastreadas por frame, com 35 IDs no total.</p>
-          <figure class="flow"><figcaption>Fig. 09 · pipeline</figcaption><ol><li>Vídeo</li><li>Detecção de pessoas com YOLO</li><li>Associação por IoU</li><li>Rastreador OpenCV (1 de 7)</li><li>Vídeo com IDs</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 09 · pipeline</figcaption><ol><li>Vídeo</li><li>Trackers OpenCV preveem (1 de 7 tipos)</li><li>Detecção de pessoas com YOLO</li><li>Associação por IoU + reinício</li><li>Vídeo com IDs</li></ol></figure>
           <ul class="chips"><li>Python</li><li>OpenCV</li><li>NumPy</li><li>Ultralytics YOLO</li></ul>
-          <a class="link" href="https://github.com/karemdm/yolo-opencv-tracking" rel="noopener">Ver código &rarr;</a>
+          <p class="links"><a class="link" href="projects/yolo-opencv-tracking/">Página do projeto →</a><a class="link" href="https://github.com/karemdm/yolo-opencv-tracking" rel="noopener">Ver código &rarr;</a></p>
         </article>
         <article class="card" data-cat="tools">
           <p class="card-meta"><span>Ferramentas</span><span>App desktop</span></p>
