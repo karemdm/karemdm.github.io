@@ -162,12 +162,12 @@ PAGE = {'slug': 'fall-detection-alert',
                   ('~1 s', 'de postura deitada até o alerta disparar'),
                   ('0', 'imagens de treino')],
         'how_title': 'Entram pontos-chave de pose, saem alertas explicáveis',
-        'how_intro': 'Cada quadro passa por um modelo de pose com rastreador, então cada pessoa mantém um ID. A partir '
+        'how_intro': 'Cada frame passa por um modelo de pose com rastreador, então cada pessoa mantém um ID. A partir '
                      'dos ombros e do quadril, o pipeline calcula três atributos simples, e uma máquina de estados por '
                      'pessoa só gera o alerta depois que a postura deitada se mantém, o que filtra abaixar, sentar e '
                      'agachar rapidamente.',
-        'pipeline_caption': 'Pipeline de processamento, do quadro do vídeo às saídas',
-        'pipeline': [('Quadro do vídeo', ['qualquer MP4 / câmera', 'tempo t do quadro']),
+        'pipeline_caption': 'Pipeline de processamento, do frame do vídeo às saídas',
+        'pipeline': [('Frame do vídeo', ['qualquer MP4 / câmera', 'tempo t do frame']),
                      ('YOLO11n-pose', ['+ IDs do ByteTrack', 'caixa + 17 pontos', 'por pessoa']),
                      ('Filtro de pontos', ['ombros / quadril', 'conf ≥ 0,5', 'senão só a caixa']),
                      ('Atributos', ['ângulo do tronco θ', 'proporção l/a', 'velocidade v']),
@@ -276,7 +276,7 @@ PAGE = {'slug': 'fall-detection-alert',
                        'silencia o detector.'),
                       ('Objeto não é pessoa',
                        'Uma trilha só pode cair depois de mostrar uma pose de corpo (6 pontos-chave confiáveis) em '
-                       'algum quadro. Lixeiras, casacos e sombras detectados como pessoa nunca mostram, então suas '
+                       'algum frame. Lixeiras, casacos e sombras detectados como pessoa nunca mostram, então suas '
                        'caixas largas não geram mais alertas.'),
                       ('Reparo de troca de ID',
                        'Na queda a caixa passa de alta para larga e o rastreador costuma criar um ID novo. Uma trilha '

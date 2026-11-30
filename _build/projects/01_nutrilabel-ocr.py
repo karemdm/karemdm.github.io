@@ -79,7 +79,7 @@ PAGE = {
                      ("Âncoras", ["nomes de nutrientes", "16 idiomas"]), ("Valores", ["4,5 g · 1873 kJ", "erros de OCR corrigidos"]),
                      ("Linhas e colunas", ["inclinação, kJ/kcal", "por 100 g / porção"]),
                      ("Checagens", ["repara decimais perdidos", "JSON / CSV"])],
-        "features": [("Qualquer motor, o mesmo extrator", "Motores que devolvem texto em vez de caixas (OCR visão-linguagem) são dispostos numa grade, então o mesmo extrator e o mesmo benchmark valem para os 15."),
+        "features": [("Qualquer motor, o mesmo extrator", "Motores que devolvem texto em vez de caixas (OCR visão-linguagem) são dispostos num grid, então o mesmo extrator e o mesmo benchmark valem para os 15."),
                      ("Layouts reais de rótulo", "Colunas por 100 g e por porção, kJ e kcal na mesma célula, colunas de %VD ignoradas, tabelas americanas, fotos de lado e tabelas horizontais."),
                      ("Autoverificação", "Gordura saturada ≤ gordura, açúcares ≤ carboidratos, ≤ 100 g por 100 g, kJ ≈ 4,184 × kcal: valores implausíveis são sinalizados e um separador decimal perdido é reparado.")],
         "results_title": "Medido em fotos reais de produtos",
