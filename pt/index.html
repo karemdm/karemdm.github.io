@@ -87,7 +87,7 @@ document.documentElement.dataset.theme=c;})();
       <div class="skills">
       <div class="skill-group">
         <h3>Visão computacional</h3>
-        <ul class="chips"><li>Detecção de objetos</li><li>Segmentação de instâncias e semântica</li><li>Classificação de imagens</li><li>Rastreamento (Re-ID)</li><li>OCR</li><li>Imagens térmicas</li><li>Imagens aéreas (drones)</li><li>Processamento digital de imagens</li><li>Reconhecimento de padrões</li></ul>
+        <ul class="chips"><li>Detecção de objetos</li><li>Segmentação de instâncias e semântica</li><li>Classificação de imagens</li><li>Tracking (Re-ID)</li><li>OCR</li><li>Imagens térmicas</li><li>Imagens aéreas (drones)</li><li>Processamento digital de imagens</li><li>Reconhecimento de padrões</li></ul>
       </div>
       <div class="skill-group">
         <h3>Deep learning &amp; ML</h3>
@@ -201,27 +201,27 @@ document.documentElement.dataset.theme=c;})();
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Análise de vídeo</span><span>Configurador desktop · CLI</span></p>
-          <h3>Pedestrian-Vehicle Proximity Alert</h3>
+          <h3><a class="card-title" href="projects/pedestrian-vehicle-proximity-alert/">Pedestrian-Vehicle Proximity Alert</a></h3>
           <p>Dispara alertas quando pedestres se aproximam de carros, ônibus ou caminhões em vídeo. Combina rastreamento YOLO com profundidade monocular do Depth Anything V2: um limiar de distância 2D escalado pela altura da pessoa, um limiar de profundidade relativa, uma votação em janela de tempo por pessoa e a filtragem de ciclistas, motociclistas e pessoas dentro de veículos.</p>
-          <figure class="flow"><figcaption>Fig. 04 · pipeline</figcaption><ol><li>Vídeo</li><li>Rastreamento YOLO</li><li>Depth Anything V2</li><li>Limiares 2D + profundidade</li><li>Votação em janela de tempo</li><li>Alerta de proximidade</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 04 · pipeline</figcaption><ol><li>Vídeo</li><li>Tracking YOLO + Depth Anything V2</li><li>Filtro de ciclistas e ocupantes</li><li>Limiares 2D + profundidade</li><li>Votação em janela de tempo</li><li>Alerta de proximidade</li></ol></figure>
           <ul class="chips"><li>Python</li><li>Ultralytics YOLO</li><li>Depth Anything V2</li><li>Transformers</li><li>OpenCV</li><li>Tkinter</li></ul>
-          <a class="link" href="https://github.com/karemdm/pedestrian-vehicle-proximity-alert" rel="noopener">Ver código &rarr;</a>
+          <p class="links"><a class="link" href="projects/pedestrian-vehicle-proximity-alert/">Página do projeto →</a><a class="link" href="https://github.com/karemdm/pedestrian-vehicle-proximity-alert" rel="noopener">Ver código &rarr;</a></p>
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Análise de vídeo</span><span>Inicializador desktop · CLI</span></p>
-          <h3>Directional Line-Crossing Counter</h3>
+          <h3><a class="card-title" href="projects/directional-line-crossing-counter/">Directional Line-Crossing Counter</a></h3>
           <p>Conta pessoas e veículos que cruzam linhas desenhadas pelo usuário sobre o vídeo, separados por direção (IN/OUT). Os cruzamentos usam um teste estrito de interseção de segmentos sobre as trajetórias rastreadas, cada ID é contado uma única vez por linha, e os rostos podem ser desfocados opcionalmente na saída.</p>
-          <figure class="flow"><figcaption>Fig. 05 · pipeline</figcaption><ol><li>Vídeo + linhas desenhadas</li><li>YOLOv8 + BoT-SORT</li><li>Interseção de segmentos</li><li>Contagens IN / OUT</li><li>Desfoque de rosto opcional</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 05 · pipeline</figcaption><ol><li>Vídeo + linhas desenhadas</li><li>YOLOv8 + BoT-SORT</li><li>Desfoque de rosto opcional</li><li>Interseção de segmentos</li><li>Contagens IN / OUT</li></ol></figure>
           <ul class="chips"><li>Python</li><li>Ultralytics YOLOv8</li><li>BoT-SORT</li><li>OpenCV</li><li>Tkinter</li></ul>
-          <a class="link" href="https://github.com/karemdm/directional-line-crossing-counter" rel="noopener">Ver código &rarr;</a>
+          <p class="links"><a class="link" href="projects/directional-line-crossing-counter/">Página do projeto →</a><a class="link" href="https://github.com/karemdm/directional-line-crossing-counter" rel="noopener">Ver código &rarr;</a></p>
         </article>
         <article class="card" data-cat="video">
           <p class="card-meta"><span>Análise de vídeo</span><span>CLI</span></p>
-          <h3>Crowd Heatmap Analytics</h3>
+          <h3><a class="card-title" href="projects/crowd-heatmap-analytics/">Crowd Heatmap Analytics</a></h3>
           <p>Gera um mapa de calor espacial com decaimento dos locais por onde as pessoas caminham, lado a lado com a visualização do rastreamento, e informa a ocupação atual, o pico de ocupação e o número de IDs únicos de rastreamento. Útil para estudar fluxos e pontos de concentração em espaços públicos.</p>
-          <figure class="flow"><figcaption>Fig. 06 · pipeline</figcaption><ol><li>Vídeo</li><li>YOLO + ByteTrack</li><li>Mapa de calor com decaimento</li><li>Ocupação &amp; picos</li></ol></figure>
+          <figure class="flow"><figcaption>Fig. 06 · pipeline</figcaption><ol><li>Vídeo</li><li>YOLO + ByteTrack</li><li>Heatmap com decaimento</li><li>Ocupação &amp; picos</li><li>Vídeo lado a lado</li></ol></figure>
           <ul class="chips"><li>Python</li><li>Ultralytics YOLO</li><li>ByteTrack</li><li>OpenCV</li><li>NumPy</li></ul>
-          <a class="link" href="https://github.com/karemdm/crowd-heatmap-analytics" rel="noopener">Ver código &rarr;</a>
+          <p class="links"><a class="link" href="projects/crowd-heatmap-analytics/">Página do projeto →</a><a class="link" href="https://github.com/karemdm/crowd-heatmap-analytics" rel="noopener">Ver código &rarr;</a></p>
         </article>
         <article class="card" data-cat="medical">
           <p class="card-meta"><span>Imagem médica</span><span>Notebooks Jupyter</span></p>

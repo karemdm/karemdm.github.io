@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<title>Directional Line Crossing Counter | Karem Marcomini</title>
+<meta name="description" content="Conta pessoas e veículos que cruzam linhas desenhadas por você em um vídeo, separados por direção (IN / OUT), com detecção YOLO, tracking BoT-SORT e um teste estrito de interseção de segmentos.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Directional Line Crossing Counter | Karem Marcomini">
+<meta property="og:description" content="Conta pessoas e veículos que cruzam linhas desenhadas por você em um vídeo, separados por direção (IN / OUT), com detecção YOLO, tracking BoT-SORT e um teste estrito de interseção de segmentos.">
+<meta property="og:url" content="https://karemdm.github.io/pt/projects/directional-line-crossing-counter/">
+<meta property="og:image" content="https://karemdm.github.io/assets/projects/directional-line-crossing-counter/poster.jpg">
+<link rel="alternate" hreflang="en" href="https://karemdm.github.io/projects/directional-line-crossing-counter/">
+<link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/projects/directional-line-crossing-counter/">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var c='light';try{c=localStorage.getItem('kdm.theme')==='dark'?'dark':'light'}catch(e){}
+document.documentElement.dataset.theme=c;})();
+</script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/project.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../pt/">Karem Marcomini</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="../../../pt/#projects">Projetos</a>
+      <a href="https://github.com/karemdm/directional-line-crossing-counter" rel="noopener">GitHub</a>
+    </nav>
+    <div class="lang-switch"><a href="../../../projects/directional-line-crossing-counter/" lang="en" hreflang="en">EN</a><a href="./" aria-current="page" lang="pt-BR">PT</a></div>
+    <div class="theme-switch" role="group" aria-label="Tema de cores">
+      <button type="button" data-choice="light" aria-label="Tema claro" title="Tema claro"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button type="button" data-choice="dark" aria-label="Tema escuro" title="Tema escuro"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container project">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../pt/">Início</a> / <a href="../../../pt/#projects">Projetos</a> / <span>Directional Line Crossing Counter</span></nav>
+  <div class="p-hero">
+    <p class="meta"><span>Análise de vídeo</span><span>CLI · launcher Tkinter</span><span>AGPL-3.0</span></p>
+    <h1>Directional Line Crossing Counter</h1>
+    <p class="lede">Desenhe uma ou mais linhas de contagem no primeiro frame de um vídeo e receba contagens de IN e OUT por linha e por classe. Um track só é contado quando sua trajetória cruza de fato o segmento desenhado, então objetos que passam ao lado da ponta de uma linha são ignorados, e cada ID de track é contado uma vez por linha. O vídeo anotado mostra as contagens em um painel lateral que nunca esconde a cena, e uma execução pode ser refeita a partir de tracks salvos sem rodar o detector de novo.</p>
+    <div class="btns"><a class="button button-primary" href="https://github.com/karemdm/directional-line-crossing-counter" rel="noopener">Ver código no GitHub</a><a class="button" href="../../../pt/#projects">← Todos os projetos</a></div>
+  </div>
+  <figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/directional-line-crossing-counter/demo.mp4" poster="../../../assets/projects/directional-line-crossing-counter/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gravação de tela: o comando é executado num console sobre o clipe de exemplo de 90 segundos de Shinjuku com suas 12 linhas de contagem salvas, a janela de prévia mostra caixas cruzando as linhas coloridas enquanto as contagens do painel lateral aumentam, o console registra cada cruzamento contado e, depois do Q, imprime as contagens finais por linha."></video></div><figcaption>A linha de comando, a prévia ao vivo com o painel de contagens e o console, rodando no clipe de 90 s de Shinjuku e suas 12 linhas salvas da pasta samples/ do repositório, processando um frame a cada dois. Gravado no Windows, processamento acelerado e interrompido antes do fim com Q. Imagens: webcam pública ao vivo do cruzamento de Shinjuku (Tóquio).</figcaption></figure>
+  <dl class="stats"><div><dt>contagens por linha e por classe</dt><dd>IN / OUT</dd></div><div><dt>classes padrão: pessoas e veículos</dt><dd>5</dd></div><div><dt>cada ID de track contado no máximo uma vez por linha</dt><dd>1×</dd></div><div><dt>treino necessário</dt><dd>0</dd></div></dl>
+  <ul class="chips p-stack" aria-label="Stack"><li>Python</li><li>Ultralytics YOLO</li><li>BoT-SORT / ByteTrack</li><li>OpenCV</li><li>NumPy</li><li>Tkinter</li><li>pytest</li></ul>
+  <section class="section" id="s1"><div class="section-label">Como funciona</div><div>
+<h2><span class="sec-n">01</span>De uma linha desenhada a contagens de IN e OUT</h2>
+<p>O YOLO detecta os objetos em cada frame e o BoT-SORT dá a cada um um ID persistente. Se o blur de rostos estiver ligado, os rostos dentro das caixas de pessoas são borrados em seguida. Para cada track, o ponto âncora é o centro da base da caixa, aproximadamente onde pés ou rodas tocam o chão, e o segmento do ponto anterior até o atual é testado contra todas as linhas. Só uma interseção real conta, e o lado da linha em que o ponto âncora termina decide IN ou OUT.</p>
+<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 1226 160" role="img" aria-label="Pipeline de processamento, do frame do vídeo às contagens">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+<rect x="1" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="14" y="30" class="d-num">01</text>
+<text x="14" y="54" class="d-title">Frame do vídeo</text>
+<text x="14" y="78" class="d-text">a cada N frames</text>
+<text x="14" y="96" class="d-text">com --frame-step</text>
+<line x1="178" y1="75" x2="207" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="211" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="224" y="30" class="d-num">02</text>
+<text x="224" y="54" class="d-title">YOLO</text>
+<text x="224" y="78" class="d-text">conf, imgsz, classes</text>
+<text x="224" y="96" class="d-text">person, car, bus,</text>
+<text x="224" y="114" class="d-text">motorcycle, truck</text>
+<line x1="388" y1="75" x2="417" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="421" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="434" y="30" class="d-num">03</text>
+<text x="434" y="54" class="d-title">BoT-SORT</text>
+<text x="434" y="78" class="d-text">IDs de track fixos</text>
+<text x="434" y="96" class="d-text">configs com ReID p/</text>
+<text x="434" y="114" class="d-text">pessoas pequenas</text>
+<line x1="598" y1="75" x2="627" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="631" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="644" y="30" class="d-num">04</text>
+<text x="644" y="54" class="d-title">Blur de rostos</text>
+<text x="644" y="78" class="d-text">opcional</text>
+<text x="644" y="96" class="d-text">dentro das caixas</text>
+<text x="644" y="114" class="d-text">melhor esforço</text>
+<line x1="808" y1="75" x2="837" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="841" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="854" y="30" class="d-num">05</text>
+<text x="854" y="54" class="d-title">Âncora + teste</text>
+<text x="854" y="78" class="d-text">centro da base</text>
+<text x="854" y="96" class="d-text">anterior → atual</text>
+<text x="854" y="114" class="d-text">interseção estrita</text>
+<line x1="1018" y1="75" x2="1047" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1051" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="1064" y="30" class="d-num">06</text>
+<text x="1064" y="54" class="d-title">IN / OUT</text>
+<text x="1064" y="78" class="d-text">produto vetorial</text>
+<text x="1064" y="96" class="d-text">1× por ID e linha</text>
+<text x="1064" y="114" class="d-text">painel + vídeo</text>
+</svg></div><figcaption>Fig. 01 · Pipeline de processamento, do frame do vídeo às contagens</figcaption></figure>
+<dl class="defs"><div><dt>Teste de cruzamento estrito</dt><dd>O segmento da trajetória precisa cruzar o segmento desenhado, e não só a reta infinita, então quem passa ao lado da ponta de uma linha não é contado.</dd></div><div><dt>Direção pela ordem dos cliques</dt><dd>IN é o movimento do lado negativo para o positivo da linha orientada, então a ordem dos dois cliques define qual sentido é IN.</dd></div><div><dt>Replay sem o detector</dt><dd>--save-tracks guarda todos os tracks e --replay-tracks refaz o vídeo e as contagens a partir desse arquivo, com qualquer layout e sem GPU.</dd></div></dl>
+
+</div></section><section class="section" id="s2"><div class="section-label">Resultados</div><div>
+<h2><span class="sec-n">02</span>Contagens em uma webcam pública</h2>
+<div class="frames"><figure><img src="../../../assets/projects/directional-line-crossing-counter/step-1.jpg" alt="Console: o comando com o clipe e seu arquivo de linhas salvo" loading="lazy" width="640" height="360"><figcaption>Console: o comando com o clipe e seu arquivo de linhas salvo</figcaption></figure><figure><img src="../../../assets/projects/directional-line-crossing-counter/step-2.jpg" alt="Prévia: caixas, linhas coloridas com badges de contagem e o painel lateral" loading="lazy" width="640" height="360"><figcaption>Prévia: caixas, linhas coloridas com badges de contagem e o painel lateral</figcaption></figure><figure><img src="../../../assets/projects/directional-line-crossing-counter/step-3.jpg" alt="Console: contagens finais por linha e classe depois de parar com Q" loading="lazy" width="640" height="360"><figcaption>Console: contagens finais por linha e classe depois de parar com Q</figcaption></figure></div>
+<div class="scroll-x"><table class="data-table"><thead><tr><th>Linha</th><th>Pessoas IN / OUT</th><th>Outras classes (IN / OUT)</th></tr></thead><tbody><tr><td data-label="Linha">Line_1</td><td data-label="Pessoas IN / OUT">9 / 14</td><td data-label="Outras classes (IN / OUT)">-</td></tr><tr><td data-label="Linha">Line_2</td><td data-label="Pessoas IN / OUT">15 / 13</td><td data-label="Outras classes (IN / OUT)">-</td></tr><tr><td data-label="Linha">Line_3</td><td data-label="Pessoas IN / OUT">6 / 6</td><td data-label="Outras classes (IN / OUT)">car 12 / 14, motorcycle 1 / 0, bus 1 / 0, truck 3 / 0</td></tr><tr><td data-label="Linha">Line_4</td><td data-label="Pessoas IN / OUT">6 / 5</td><td data-label="Outras classes (IN / OUT)">-</td></tr></tbody></table></div>
+<p class="note">Contagens finais do clipe de Abbey Road de 3 min com suas 4 linhas, rodado com <code>--imgsz 1920 --conf 0.15 --tracker configs/botsort_reid_static.yaml --frame-step 3 --layout side</code>. O repositório também guarda uma execução de Shinjuku com 12 linhas e outra de 90 s. As contagens dependem da qualidade de detecção e tracking: pessoas longe da câmera são pequenas e escapam com facilidade, e trocas de ID podem contar em dobro. Trate os números como ilustração do método, não como verdade de referência.</p>
+
+</div></section><section class="section" id="s3"><div class="section-label">Como rodar</div><div>
+<h2><span class="sec-n">03</span>Três passos para testar</h2>
+<div class="terminal" data-tabs><div class="terminal-bar"><span>instalação</span><span class="os-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copiar</button></div><pre data-pane="0"><code>git clone https://github.com/karemdm/directional-line-crossing-counter.git
+cd directional-line-crossing-counter
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .</code></pre><pre data-pane="1" hidden><code>git clone https://github.com/karemdm/directional-line-crossing-counter.git
+cd directional-line-crossing-counter
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install -e .</code></pre><pre data-pane="2" hidden><code>git clone https://github.com/karemdm/directional-line-crossing-counter.git
+cd directional-line-crossing-counter
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+pip install -e .</code></pre></div><div class="terminal"><div class="terminal-bar"><span>refazer uma execução salva, sem detector</span><button type="button" class="copy" data-copy>Copiar</button></div><pre><code>line-counter --input samples/abbey_road_3min.mp4 --lines samples/abbey_road_lines.json --no-display --replay-tracks results/abbey_road_3min_tracks.jsonl --output outputs/abbey_road_replay.mp4 --save-counts outputs/abbey_road_counts.json</code></pre></div><div class="terminal"><div class="terminal-bar"><span>rodar o detector no clipe de exemplo</span><button type="button" class="copy" data-copy>Copiar</button></div><pre><code>line-counter --input samples/abbey_road_3min.mp4 --lines samples/abbey_road_lines.json --no-display --imgsz 1920 --conf 0.15 --tracker configs/botsort_reid_static.yaml --frame-step 3 --output outputs/abbey_road_3min_counted.mp4</code></pre></div>
+</div></section><section class="section" id="s4"><div class="section-label">Decisões de projeto</div><div>
+<h2><span class="sec-n">04</span>Por que foi construído assim</h2>
+<div class="grid"><article class="card"><h3>Segmentos, não retas infinitas</h3><p>Testar contra uma reta infinita contaria objetos que passam ao lado da ponta da linha desenhada. O segmento da trajetória precisa cruzar de fato o segmento desenhado.</p></article><article class="card"><h3>Âncora no centro da base</h3><p>O ponto do pé ou da roda fica no plano do chão, então linhas desenhadas no piso ou na rua são cruzadas no momento em que a pessoa ou o veículo realmente cruza.</p></article><article class="card"><h3>Uma contagem por track e linha</h3><p>Cada linha lembra os IDs de track que já contou. Um cooldown opcional (--cooldown-frames) pode absorver trocas de ID, mas vem desligado porque pode esconder duas pessoas reais cruzando lado a lado.</p></article><article class="card"><h3>Pensado para pessoas pequenas e distantes</h3><p>Num plano aberto 1080p, aumentar o --imgsz achou quase o dobro de pessoas que trocar por um modelo maior, então a documentação e as configs de tracker prontas começam por aí.</p></article><article class="card"><h3>Um painel que não esconde nada</h3><p>As contagens ficam em um painel lateral ao lado do vídeo; --layout overlay mantém o HUD sobre o frame. Os frames são gravados conforme são processados, então uma execução interrompida deixa um vídeo reproduzível.</p></article><article class="card"><h3>Privacidade em melhor esforço</h3><p>O blur de rostos opcional só cobre rostos que o detector encontra dentro das caixas de pessoas, então a saída deve ser revisada antes de ser compartilhada.</p></article></div>
+</div></section>
+  <nav class="next-project"><a href="../../../pt/#projects">← Todos os projetos</a><a href="../crowd-heatmap-analytics/">Próximo projeto: Crowd Heatmap Analytics →</a></nav>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; Karem Daiane Marcomini</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('.theme-switch button');
+  function apply(c){root.dataset.theme=c;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.choice===c))})}
+  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice)})});
+  apply(root.dataset.theme||'light');
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var code=b.closest('.terminal').querySelector('pre:not([hidden]) code').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){var t=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=t},1400)}).catch(function(){});
+  })});
+  document.querySelectorAll('[data-tabs]').forEach(function(box){box.querySelectorAll('[data-tab]').forEach(function(t){t.addEventListener('click',function(){
+    box.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});
+    box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
+  })})});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.target.tagName==='VIDEO'){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()}
+    else if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}
+  })},{threshold:.2}):null;
+  document.querySelectorAll('video,.fig,.frames figure,.stats div').forEach(function(el){if(io){if(el.tagName!=='VIDEO')el.classList.add('reveal');io.observe(el)}});
+})();
+</script>
+</body>
+</html>

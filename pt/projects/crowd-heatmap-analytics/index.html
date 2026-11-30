@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ec">
+<title>Crowd Heatmap Analytics | Karem Marcomini</title>
+<meta name="description" content="Rastreia pessoas com YOLO e ByteTrack e pinta por onde elas andam e ficam em um heatmap que esmaece com o tempo, renderizado lado a lado com o tracking e estatísticas de ocupação ao vivo.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Crowd Heatmap Analytics | Karem Marcomini">
+<meta property="og:description" content="Rastreia pessoas com YOLO e ByteTrack e pinta por onde elas andam e ficam em um heatmap que esmaece com o tempo, renderizado lado a lado com o tracking e estatísticas de ocupação ao vivo.">
+<meta property="og:url" content="https://karemdm.github.io/pt/projects/crowd-heatmap-analytics/">
+<meta property="og:image" content="https://karemdm.github.io/assets/projects/crowd-heatmap-analytics/poster.jpg">
+<link rel="alternate" hreflang="en" href="https://karemdm.github.io/projects/crowd-heatmap-analytics/">
+<link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/projects/crowd-heatmap-analytics/">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function(){var c='light';try{c=localStorage.getItem('kdm.theme')==='dark'?'dark':'light'}catch(e){}
+document.documentElement.dataset.theme=c;})();
+</script>
+<link rel="stylesheet" href="../../../assets/site.css">
+<link rel="stylesheet" href="../../../assets/project.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="../../../pt/">Karem Marcomini</a>
+    <nav class="primary" aria-label="Primary">
+      <a href="../../../pt/#projects">Projetos</a>
+      <a href="https://github.com/karemdm/crowd-heatmap-analytics" rel="noopener">GitHub</a>
+    </nav>
+    <div class="lang-switch"><a href="../../../projects/crowd-heatmap-analytics/" lang="en" hreflang="en">EN</a><a href="./" aria-current="page" lang="pt-BR">PT</a></div>
+    <div class="theme-switch" role="group" aria-label="Tema de cores">
+      <button type="button" data-choice="light" aria-label="Tema claro" title="Tema claro"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button type="button" data-choice="dark" aria-label="Tema escuro" title="Tema escuro"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="container project">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../pt/">Início</a> / <a href="../../../pt/#projects">Projetos</a> / <span>Crowd Heatmap Analytics</span></nav>
+  <div class="p-hero">
+    <p class="meta"><span>Análise de vídeo</span><span>CLI · janelas de arquivo Tkinter</span><span>AGPL-3.0</span></p>
+    <h1>Crowd Heatmap Analytics</h1>
+    <p class="lede">Transforma um vídeo de multidão em duas visões da mesma cena: à esquerda as pessoas rastreadas com IDs e trilhas curtas, à direita um heatmap de onde elas estiveram, esmaecendo com uma meia-vida definida em segundos, mais um HUD com ocupação atual, ocupação máxima e o número de IDs de track distintos. Abra um vídeo por uma janela de arquivo ou rode pela linha de comando, sem interface se quiser; não é preciso treino nem configuração para obter o primeiro mapa.</p>
+    <div class="btns"><a class="button button-primary" href="https://github.com/karemdm/crowd-heatmap-analytics" rel="noopener">Ver código no GitHub</a><a class="button" href="../../../pt/#projects">← Todos os projetos</a></div>
+  </div>
+  <figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/crowd-heatmap-analytics/demo.mp4" poster="../../../assets/projects/crowd-heatmap-analytics/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gravação de tela: o comando é executado num console sobre o clipe de exemplo diurno de 20 segundos de Abbey Road, depois a janela de prévia mostra o tracking à esquerda e o heatmap com o HUD de ocupação à direita enquanto as pessoas andam pela calçada, a execução é interrompida com Q e o console lista o vídeo salvo."></video></div><figcaption>A linha de comando, a prévia lado a lado e o console, rodando no clipe diurno de 20 s de Abbey Road da pasta samples/ do repositório com o modelo mais leve incluído. Gravado no Windows, processamento acelerado e interrompido antes do fim com Q. Imagens: webcam pública ao vivo da faixa de Abbey Road (Londres).</figcaption></figure>
+  <dl class="stats"><div><dt>largura da saída: tracking | heatmap</dt><dd>2×</dd></div><div><dt>meia-vida do calor no decay padrão</dt><dd>4,6 s</dd></div><div><dt>números no HUD: atual, máximo, IDs únicos</dt><dd>3</dd></div><div><dt>treino necessário</dt><dd>0</dd></div></dl>
+  <ul class="chips p-stack" aria-label="Stack"><li>Python</li><li>Ultralytics YOLO26</li><li>ByteTrack</li><li>OpenCV</li><li>NumPy</li><li>Tkinter</li><li>pytest</li></ul>
+  <section class="section" id="s1"><div class="section-label">Como funciona</div><div>
+<h2><span class="sec-n">01</span>De tracks a um mapa de presença que esmaece</h2>
+<p>O YOLO detecta pessoas e o ByteTrack dá a cada uma um ID persistente. Todo o resto é calculado a partir desses tracks: o ponto do pé de cada caixa é pintado como um círculo, borrado e somado a um acumulador que decai um pouco a cada frame, enquanto as estatísticas de ocupação contam os tracks no frame, o máximo até agora e os IDs distintos vistos. O acumulador é normalizado, colorido e misturado ao frame, e os painéis de tracking e heatmap são gravados lado a lado.</p>
+<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 1226 160" role="img" aria-label="Pipeline de processamento, do frame do vídeo ao vídeo lado a lado">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
+<rect x="1" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="14" y="30" class="d-num">01</text>
+<text x="14" y="54" class="d-title">Frame do vídeo</text>
+<text x="14" y="78" class="d-text">qualquer arquivo</text>
+<text x="14" y="96" class="d-text">janela ou --input</text>
+<line x1="178" y1="75" x2="207" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="211" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="224" y="30" class="d-num">02</text>
+<text x="224" y="54" class="d-title">YOLO</text>
+<text x="224" y="78" class="d-text">só a classe person</text>
+<text x="224" y="96" class="d-text">conf 0,10</text>
+<text x="224" y="114" class="d-text">imgsz 1920</text>
+<line x1="388" y1="75" x2="417" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="421" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="434" y="30" class="d-num">03</text>
+<text x="434" y="54" class="d-title">ByteTrack</text>
+<text x="434" y="78" class="d-text">IDs persistentes</text>
+<text x="434" y="96" class="d-text">caixas + confiança</text>
+<text x="434" y="114" class="d-text">pé + trilha</text>
+<line x1="598" y1="75" x2="627" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="631" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="644" y="30" class="d-num">04</text>
+<text x="644" y="54" class="d-title">Heatmap</text>
+<text x="644" y="78" class="d-text">círculo + blur</text>
+<text x="644" y="96" class="d-text">decay 0,995 a 30 FPS</text>
+<text x="644" y="114" class="d-text">JET, alpha 0,6</text>
+<line x1="808" y1="75" x2="837" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="841" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="854" y="30" class="d-num">05</text>
+<text x="854" y="54" class="d-title">Stats de ocupação</text>
+<text x="854" y="78" class="d-text">atual · máxima</text>
+<text x="854" y="96" class="d-text">IDs de track únicos</text>
+<text x="854" y="114" class="d-text">dos mesmos tracks</text>
+<line x1="1018" y1="75" x2="1047" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1051" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="1064" y="30" class="d-num">06</text>
+<text x="1064" y="54" class="d-title">Lado a lado</text>
+<text x="1064" y="78" class="d-text">tracking | heatmap</text>
+<text x="1064" y="96" class="d-text">vídeo + prévia</text>
+</svg></div><figcaption>Fig. 01 · Pipeline de processamento, do frame do vídeo ao vídeo lado a lado</figcaption></figure>
+<dl class="defs"><div><dt>Heatmap do ponto do pé</dt><dd>O centro da base de cada caixa aproxima onde a pessoa toca o chão, então o mapa mostra a ocupação do piso e não onde os corpos aparecem na imagem.</dd></div><div><dt>Decay em segundos</dt><dd>O decay é definido a 30 FPS e reescalado para o frame rate do vídeo, então a meia-vida (cerca de 4,6 s com 0,995) é a mesma em qualquer FPS. Aumente-o para um resumo do vídeo inteiro.</dd></div><div><dt>Estatísticas a partir dos tracks</dt><dd>A ocupação atual e a máxima contam as pessoas rastreadas no frame; o total de pessoas únicas conta IDs de track distintos, um limite superior e não uma contagem de pessoas.</dd></div></dl>
+
+</div></section><section class="section" id="s2"><div class="section-label">Resultados</div><div>
+<h2><span class="sec-n">02</span>Três clipes, três densidades de multidão</h2>
+<div class="frames"><figure><img src="../../../assets/projects/crowd-heatmap-analytics/step-1.jpg" alt="Console: o comando com o clipe, o modelo e o caminho de saída" loading="lazy" width="640" height="360"><figcaption>Console: o comando com o clipe, o modelo e o caminho de saída</figcaption></figure><figure><img src="../../../assets/projects/crowd-heatmap-analytics/step-2.jpg" alt="Prévia: tracking à esquerda, heatmap com HUD à direita" loading="lazy" width="640" height="360"><figcaption>Prévia: tracking à esquerda, heatmap com HUD à direita</figcaption></figure><figure><img src="../../../assets/projects/crowd-heatmap-analytics/step-3.jpg" alt="Console: interrompido com Q, o vídeo de saída é salvo" loading="lazy" width="640" height="360"><figcaption>Console: interrompido com Q, o vídeo de saída é salvo</figcaption></figure></div>
+<div class="scroll-x"><table class="data-table"><thead><tr><th>Clipe de exemplo</th><th>Conteúdo</th></tr></thead><tbody><tr><td data-label="Clipe de exemplo">abbey_road_20s.mp4</td><td data-label="Conteúdo">Faixa de pedestres de Abbey Road, em Londres, à noite: pedestres atravessando e parados na calçada.</td></tr><tr><td data-label="Clipe de exemplo">abbey_road_day_20s.mp4</td><td data-label="Conteúdo">A mesma faixa de dia, com mais gente.</td></tr><tr><td data-label="Clipe de exemplo">shinjuku_20s.mp4</td><td data-label="Conteúdo">Cruzamento em scramble de Shinjuku, Tóquio, à noite com o sinal de pedestres aberto: uma multidão densa atravessando em todas as direções.</td></tr></tbody></table></div>
+<p class="note">Os três clipes ficam na pasta <code>samples/</code> do repositório (20 s, 1920×1080, 30 FPS). No exemplo denso de Shinjuku há até cerca de 100 pessoas na tela ao mesmo tempo, e o tracker troca de ID com frequência, então o Total Unique People chega a várias centenas de IDs em 20 s: ele conta IDs, não pessoas. Nenhum resultado desta ferramenta foi validado contra referência; as saídas são auxiliares de análise visual, não medições.</p>
+
+</div></section><section class="section" id="s3"><div class="section-label">Como rodar</div><div>
+<h2><span class="sec-n">03</span>Três passos para testar</h2>
+<div class="terminal" data-tabs><div class="terminal-bar"><span>instalação</span><span class="os-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copiar</button></div><pre data-pane="0"><code>git clone https://github.com/karemdm/crowd-heatmap-analytics.git
+cd crowd-heatmap-analytics
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .</code></pre><pre data-pane="1" hidden><code>git clone https://github.com/karemdm/crowd-heatmap-analytics.git
+cd crowd-heatmap-analytics
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+pip install -e .</code></pre><pre data-pane="2" hidden><code>git clone https://github.com/karemdm/crowd-heatmap-analytics.git
+cd crowd-heatmap-analytics
+python -m venv .venv
+.venv\Scripts\activate.bat
+pip install -r requirements.txt
+pip install -e .</code></pre></div><div class="terminal"><div class="terminal-bar"><span>rodar num clipe de exemplo, sem interface</span><button type="button" class="copy" data-copy>Copiar</button></div><pre><code>crowd-heatmap -i samples/abbey_road_20s.mp4 -o outputs/abbey_road_proc.mp4 --no-display</code></pre></div><div class="terminal"><div class="terminal-bar"><span>multidão densa, modelo mais leve, salvar o heatmap final</span><button type="button" class="copy" data-copy>Copiar</button></div><pre><code>crowd-heatmap -i samples/shinjuku_20s.mp4 -o outputs/shinjuku_proc.mp4 --model weights/yolo26m.pt --imgsz 1280 --save-heatmap outputs/shinjuku_heat.png</code></pre></div>
+</div></section><section class="section" id="s4"><div class="section-label">Decisões de projeto</div><div>
+<h2><span class="sec-n">04</span>Por que foi construído assim</h2>
+<div class="grid"><article class="card"><h3>Um conjunto de tracks, duas saídas</h3><p>O heatmap e as estatísticas de ocupação saem do mesmo resultado do ByteTrack, então o que o mapa mostra e o que o HUD conta sempre concordam.</p></article><article class="card"><h3>Calor que esmaece</h3><p>Um acumulador com decaimento exponencial mostra a atividade recente em vez do total do vídeo. Aumente o --decay para 0,999 para ocupação de longo prazo, ou baixe para 0,98 a 0,99 para o fluxo atual.</p></article><article class="card"><h3>Decay definido em segundos</h3><p>O fator por frame é d ** (30 / fps), então a mesma configuração dá a mesma meia-vida num vídeo de 15, 30 ou 60 FPS.</p></article><article class="card"><h3>Cores relativas</h3><p>A exibição é normalizada min-max a cada frame: o pixel mais quente é sempre vermelho. Isso deixa o mapa legível em qualquer nível de atividade, e é também por isso que o --intensity não tem efeito visível.</p></article><article class="card"><h3>Contadores honestos</h3><p>O Total Unique People é rotulado pelo que é, uma contagem de IDs de track, e a documentação avisa que ele infla a cada troca de ID.</p></article><article class="card"><h3>Seguro para interromper</h3><p>Os frames são gravados continuamente, então parar com Q ou Ctrl+C deixa um vídeo parcial válido, e a prévia é ajustada à tela sem mexer na resolução gravada.</p></article></div>
+</div></section>
+  <nav class="next-project"><a href="../../../pt/#projects">← Todos os projetos</a><a href="../small-person-pose-yolov8/">Próximo projeto: Small Person Pose YOLOv8 →</a></nav>
+</main>
+<footer>
+  <div class="container">
+    <span>&copy; Karem Daiane Marcomini</span>
+  </div>
+</footer>
+<script>
+(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('.theme-switch button');
+  function apply(c){root.dataset.theme=c;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.choice===c))})}
+  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice)})});
+  apply(root.dataset.theme||'light');
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    var code=b.closest('.terminal').querySelector('pre:not([hidden]) code').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){var t=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=t},1400)}).catch(function(){});
+  })});
+  document.querySelectorAll('[data-tabs]').forEach(function(box){box.querySelectorAll('[data-tab]').forEach(function(t){t.addEventListener('click',function(){
+    box.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});
+    box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
+  })})});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.target.tagName==='VIDEO'){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()}
+    else if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}
+  })},{threshold:.2}):null;
+  document.querySelectorAll('video,.fig,.frames figure,.stats div').forEach(function(el){if(io){if(el.tagName!=='VIDEO')el.classList.add('reveal');io.observe(el)}});
+})();
+</script>
+</body>
+</html>
