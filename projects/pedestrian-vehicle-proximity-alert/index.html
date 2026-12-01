@@ -6,17 +6,19 @@
 <meta name="theme-color" content="#f5f3ec">
 <title>Pedestrian-Vehicle Proximity Alert | Karem Marcomini</title>
 <meta name="description" content="Flags pedestrians that get close to cars, buses and trucks in a video, combining YOLO tracking with monocular relative depth, rider and occupant filtering, and a sliding time window.">
+<link rel="canonical" href="https://karemdm.github.io/projects/pedestrian-vehicle-proximity-alert/">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Pedestrian-Vehicle Proximity Alert | Karem Marcomini">
 <meta property="og:description" content="Flags pedestrians that get close to cars, buses and trucks in a video, combining YOLO tracking with monocular relative depth, rider and occupant filtering, and a sliding time window.">
 <meta property="og:url" content="https://karemdm.github.io/projects/pedestrian-vehicle-proximity-alert/">
 <meta property="og:image" content="https://karemdm.github.io/assets/projects/pedestrian-vehicle-proximity-alert/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://karemdm.github.io/projects/pedestrian-vehicle-proximity-alert/">
 <link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/projects/pedestrian-vehicle-proximity-alert/">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function(){var c='light';try{c=localStorage.getItem('kdm.theme')==='dark'?'dark':'light'}catch(e){}
 document.documentElement.dataset.theme=c;})();
@@ -25,6 +27,7 @@ document.documentElement.dataset.theme=c;})();
 <link rel="stylesheet" href="../../assets/project.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="../../">Karem Marcomini</a>
@@ -32,88 +35,88 @@ document.documentElement.dataset.theme=c;})();
       <a href="../../#projects">Projects</a>
       <a href="https://github.com/karemdm/pedestrian-vehicle-proximity-alert" rel="noopener">GitHub</a>
     </nav>
-    <div class="lang-switch"><a href="./" aria-current="page" lang="en">EN</a><a href="../../../pt/projects/pedestrian-vehicle-proximity-alert/" lang="pt-BR" hreflang="pt-BR">PT</a></div>
+    <div class="lang-switch"><a href="./" aria-current="page" lang="en">EN</a><a href="../../pt/projects/pedestrian-vehicle-proximity-alert/" lang="pt-BR" hreflang="pt-BR">PT</a></div>
     <div class="theme-switch" role="group" aria-label="Color theme">
       <button type="button" data-choice="light" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button type="button" data-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
 </header>
-<main class="container project">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / <span>Pedestrian-Vehicle Proximity Alert</span></nav>
+<main id="main" class="container project">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / <span aria-current="page">Pedestrian-Vehicle Proximity Alert</span></nav>
   <div class="p-hero">
     <p class="meta"><span>Video analytics</span><span>CLI · Tkinter setup window</span><span>AGPL-3.0</span></p>
     <h1>Pedestrian-Vehicle Proximity Alert</h1>
     <p class="lede">A pedestrian can look close to a car in the image and still be far from it. This tool adds a second opinion from Depth Anything V2: a pedestrian is flagged only when a car, bus or truck passes both a 2D distance gate, scaled by the person's height, and a relative-depth gate. People riding bikes or sitting inside vehicles are filtered out first, and a short time window per track turns noisy frame-by-frame checks into a steady OK / ALERT state. It is a research prototype, not a safety system.</p>
     <div class="btns"><a class="button button-primary" href="https://github.com/karemdm/pedestrian-vehicle-proximity-alert" rel="noopener">View code on GitHub</a><a class="button" href="../../#projects">← All projects</a></div>
   </div>
-  <figure class="demo"><div class="demo-frame"><video src="../../assets/projects/pedestrian-vehicle-proximity-alert/demo.mp4" poster="../../assets/projects/pedestrian-vehicle-proximity-alert/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Screen recording: the command is run in a console on the 25-second Abbey Road sample, the depth and YOLO models load, then the preview window shows pedestrians in green boxes next to passing cars in blue with the depth picture-in-picture, the run is stopped with Q and the console lists the saved video."></video></div><figcaption>The command line, the live preview and the console, run on the 25 s Abbey Road clip from the repo's samples/ folder with the lighter shipped model, processing every second frame. Recorded on Windows, processing sped up and stopped early with Q. Footage: public Abbey Road crossing live webcam (London).</figcaption></figure>
+  <figure class="demo"><div class="demo-frame"><video src="../../assets/projects/pedestrian-vehicle-proximity-alert/demo.mp4" poster="../../assets/projects/pedestrian-vehicle-proximity-alert/poster.jpg" width="1280" height="960" controls muted loop playsinline preload="metadata" aria-label="Screen recording: the command is run in a console on the 25-second Abbey Road sample, the depth and YOLO models load, then the preview window shows pedestrians in green boxes next to passing cars in blue with the depth picture-in-picture, the run is stopped with Q and the console lists the saved video."></video></div><figcaption>The command line, the live preview and the console, run on the 25 s Abbey Road clip from the repo's samples/ folder with the lighter shipped model, processing every second frame. Recorded on Windows, processing sped up and stopped early with Q. Footage: public Abbey Road crossing live webcam (London).</figcaption></figure>
   <dl class="stats"><div><dt>frames with an alert in the Abbey Road example</dt><dd>374 / 900</dd></div><div><dt>alert groups in that example</dt><dd>17</dd></div><div><dt>gates: 2D distance, then depth difference</dt><dd>2</dd></div><div><dt>training needed</dt><dd>0</dd></div></dl>
   <ul class="chips p-stack" aria-label="Stack"><li>Python</li><li>Ultralytics YOLO26</li><li>Depth Anything V2</li><li>Hugging Face Transformers</li><li>PyTorch</li><li>OpenCV</li><li>Tkinter</li><li>pytest</li></ul>
   <section class="section" id="s1"><div class="section-label">How it works</div><div>
 <h2><span class="sec-n">01</span>From a flat image to a close-or-not decision</h2>
 <p>Every processed frame goes through two networks: Depth Anything V2 Small produces a relative depth map and an Ultralytics YOLO tracker finds and follows persons, bicycles, motorcycles, cars, buses and trucks. Riders and vehicle occupants are filtered out before any distance is measured. Each remaining pedestrian is then tested against every car, bus and truck, first in the image plane and then in depth, and a sliding window per track decides the state.</p>
-<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 1226 160" role="img" aria-label="Processing pipeline, from the video frame to the annotated video">
+<figure class="fig"><div class="scroll-x" tabindex="0" role="region" aria-label="Processing pipeline, from the video frame to the annotated video"><svg class="diagram" viewBox="0 0 1292 160" role="img" aria-label="Processing pipeline, from the video frame to the annotated video">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
-<rect x="1" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<rect x="1" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
 <text x="14" y="30" class="d-num">01</text>
 <text x="14" y="54" class="d-title">Video frame</text>
 <text x="14" y="78" class="d-text">every Nth frame</text>
 <text x="14" y="96" class="d-text">with --frame-step</text>
-<line x1="178" y1="75" x2="207" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="211" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="224" y="30" class="d-num">02</text>
-<text x="224" y="54" class="d-title">YOLO + depth</text>
-<text x="224" y="78" class="d-text">yolo26x tracking</text>
-<text x="224" y="96" class="d-text">Depth Anything V2</text>
-<text x="224" y="114" class="d-text">Small, per frame</text>
-<line x1="388" y1="75" x2="417" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="421" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="434" y="30" class="d-num">03</text>
-<text x="434" y="54" class="d-title">People filter</text>
-<text x="434" y="78" class="d-text">rider: overlap ≥ 50 %</text>
-<text x="434" y="96" class="d-text">occupant: ≥ 80 % + Δz</text>
-<text x="434" y="114" class="d-text">remembered 2 s</text>
-<line x1="598" y1="75" x2="627" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="631" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="644" y="30" class="d-num">04</text>
-<text x="644" y="54" class="d-title">Two gates</text>
-<text x="644" y="78" class="d-text">2D: foot to box</text>
-<text x="644" y="96" class="d-text">≤ 1.0 × height</text>
-<text x="644" y="114" class="d-text">depth: Δz ≤ 0.12</text>
-<line x1="808" y1="75" x2="837" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="841" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="854" y="30" class="d-num">05</text>
-<text x="854" y="54" class="d-title">Time window</text>
-<text x="854" y="78" class="d-text">1 s of video time</text>
-<text x="854" y="96" class="d-text">close ratio ≥ 50 %</text>
-<line x1="1018" y1="75" x2="1047" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="1051" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-<text x="1064" y="30" class="d-num">06</text>
-<text x="1064" y="54" class="d-title">OK / ALERT</text>
-<text x="1064" y="78" class="d-text">annotated video</text>
-<text x="1064" y="96" class="d-text">depth PiP</text>
+<line x1="189" y1="75" x2="218" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="222" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="235" y="30" class="d-num">02</text>
+<text x="235" y="54" class="d-title">YOLO + depth</text>
+<text x="235" y="78" class="d-text">yolo26x tracking</text>
+<text x="235" y="96" class="d-text">Depth Anything V2</text>
+<text x="235" y="114" class="d-text">Small, per frame</text>
+<line x1="410" y1="75" x2="439" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="443" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="456" y="30" class="d-num">03</text>
+<text x="456" y="54" class="d-title">People filter</text>
+<text x="456" y="78" class="d-text">rider: overlap ≥ 50 %</text>
+<text x="456" y="96" class="d-text">occupant: ≥ 80 % + Δz</text>
+<text x="456" y="114" class="d-text">remembered 2 s</text>
+<line x1="631" y1="75" x2="660" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="664" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="677" y="30" class="d-num">04</text>
+<text x="677" y="54" class="d-title">Two gates</text>
+<text x="677" y="78" class="d-text">2D: foot to box</text>
+<text x="677" y="96" class="d-text">≤ 1.0 × height</text>
+<text x="677" y="114" class="d-text">depth: Δz ≤ 0.12</text>
+<line x1="852" y1="75" x2="881" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="885" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="898" y="30" class="d-num">05</text>
+<text x="898" y="54" class="d-title">Time window</text>
+<text x="898" y="78" class="d-text">1 s of video time</text>
+<text x="898" y="96" class="d-text">close ratio ≥ 50 %</text>
+<line x1="1073" y1="75" x2="1102" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1106" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="1119" y="30" class="d-num">06</text>
+<text x="1119" y="54" class="d-title">OK / ALERT</text>
+<text x="1119" y="78" class="d-text">annotated video</text>
+<text x="1119" y="96" class="d-text">depth PiP</text>
 </svg></div><figcaption>Fig. 01 · Processing pipeline, from the video frame to the annotated video</figcaption></figure>
 <dl class="defs"><div><dt>Riders and occupants set aside</dt><dd>A person overlapping a bicycle or motorcycle is a rider; a person mostly inside a car, bus or truck box and at its depth is an occupant. Both are remembered for 2 s, drawn in their own colors and never alert.</dd></div><div><dt>Two-stage proximity gate</dt><dd>First the 2D distance from the foot point to the closest point of the vehicle box, then the depth difference between the foot and that part of the vehicle. A person standing in front of a vehicle is separated by depth.</dd></div><div><dt>Steady states</dt><dd>A short sliding window per track keeps the alert on briefly after the contact ends, and a frame whose depth map is constant is skipped instead of alerting every pair.</dd></div></dl>
 
 </div></section><section class="section" id="s2"><div class="section-label">Results</div><div>
 <h2><span class="sec-n">02</span>One annotated video, with the evidence on screen</h2>
-<div class="frames"><figure><img src="../../assets/projects/pedestrian-vehicle-proximity-alert/step-1.jpg" alt="Console: the run starts and loads the depth and YOLO models" loading="lazy" width="640" height="360"><figcaption>Console: the run starts and loads the depth and YOLO models</figcaption></figure><figure><img src="../../assets/projects/pedestrian-vehicle-proximity-alert/step-2.jpg" alt="Preview: pedestrians in green, vehicles in blue, depth picture-in-picture" loading="lazy" width="640" height="360"><figcaption>Preview: pedestrians in green, vehicles in blue, depth picture-in-picture</figcaption></figure><figure><img src="../../assets/projects/pedestrian-vehicle-proximity-alert/step-3.jpg" alt="Console: stopped with Q, the output video is saved" loading="lazy" width="640" height="360"><figcaption>Console: stopped with Q, the output video is saved</figcaption></figure></div>
+<div class="frames"><figure><img src="../../assets/projects/pedestrian-vehicle-proximity-alert/step-1.jpg" alt="Console: the run starts and loads the depth and YOLO models" loading="lazy" decoding="async" width="1280" height="960"><figcaption>Console: the run starts and loads the depth and YOLO models</figcaption></figure><figure><img src="../../assets/projects/pedestrian-vehicle-proximity-alert/step-2.jpg" alt="Preview: pedestrians in green, vehicles in blue, depth picture-in-picture" loading="lazy" decoding="async" width="1280" height="960"><figcaption>Preview: pedestrians in green, vehicles in blue, depth picture-in-picture</figcaption></figure><figure><img src="../../assets/projects/pedestrian-vehicle-proximity-alert/step-3.jpg" alt="Console: stopped with Q, the output video is saved" loading="lazy" decoding="async" width="1280" height="960"><figcaption>Console: stopped with Q, the output video is saved</figcaption></figure></div>
 <p class="note">In the repo's 60 s Abbey Road example (<code>--model weights/yolo26m.pt --frame-step 2</code>), 374 of 900 frames have an alert, in 17 alert groups. A truck and a double-decker bus pass right next to the camera, partly out of frame, and are only detected in some of their frames, so their alerts are intermittent. The shipped 25 s sample runs the same command with a different result. There is no quantitative evaluation, and the depth is relative, not metric: this is a research prototype, not a certified safety system.</p>
 
 </div></section><section class="section" id="s3"><div class="section-label">Run it</div><div>
 <h2><span class="sec-n">03</span>Four steps to try it</h2>
-<div class="terminal" data-tabs><div class="terminal-bar"><span>install</span><span class="os-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copy</button></div><pre data-pane="0"><code>git clone https://github.com/karemdm/pedestrian-vehicle-proximity-alert.git
+<div class="terminal" data-tabs><div class="terminal-bar"><span>install</span><span class="os-tabs" role="tablist" aria-label="Operating system"><button type="button" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copy</button></div><pre role="tabpanel" id="pane-0" aria-labelledby="tab-0" data-pane="0"><code>git clone https://github.com/karemdm/pedestrian-vehicle-proximity-alert.git
 cd pedestrian-vehicle-proximity-alert
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e .</code></pre><pre data-pane="1" hidden><code>git clone https://github.com/karemdm/pedestrian-vehicle-proximity-alert.git
+pip install -e .</code></pre><pre role="tabpanel" id="pane-1" aria-labelledby="tab-1" data-pane="1" hidden><code>git clone https://github.com/karemdm/pedestrian-vehicle-proximity-alert.git
 cd pedestrian-vehicle-proximity-alert
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pip install -e .</code></pre><pre data-pane="2" hidden><code>git clone https://github.com/karemdm/pedestrian-vehicle-proximity-alert.git
+pip install -e .</code></pre><pre role="tabpanel" id="pane-2" aria-labelledby="tab-2" data-pane="2" hidden><code>git clone https://github.com/karemdm/pedestrian-vehicle-proximity-alert.git
 cd pedestrian-vehicle-proximity-alert
 python -m venv .venv
 .venv\Scripts\activate.bat
@@ -123,7 +126,7 @@ pip install -e .</code></pre></div><div class="terminal"><div class="terminal-ba
 <h2><span class="sec-n">04</span>Why it is built this way</h2>
 <div class="grid"><article class="card"><h3>Depth as a second opinion</h3><p>Two people can overlap in the image while standing meters apart. Comparing relative depth at the foot with the depth of the nearest part of the vehicle removes many of those false pairs.</p></article><article class="card"><h3>Radius scaled by person height</h3><p>The 2D gate is 1.0 times the person's box height, a rough perspective proxy: the same rule works for people near and far from the camera.</p></article><article class="card"><h3>Filter before measuring</h3><p>Riders and occupants are excluded first, so a driver or a cyclist next to a car never counts as a pedestrian in danger.</p></article><article class="card"><h3>Time window instead of single frames</h3><p>The state comes from a sliding window per track, so a missed detection does not reset the ratio and an alert fades out instead of flickering.</p></article><article class="card"><h3>Relative, not metric depth</h3><p>Depth is normalized per frame, so --depth-threshold is scene-dependent; the Delta Z label on the video makes it easy to pick a value from known cases.</p></article><article class="card"><h3>Faster by skipping frames</h3><p>--frame-step N processes every Nth frame and writes the output at fps / N, so the video keeps its speed and the time window is still measured in seconds.</p></article></div>
 </div></section>
-  <nav class="next-project"><a href="../../#projects">← All projects</a><a href="../directional-line-crossing-counter/">Next project: Directional Line Crossing Counter →</a></nav>
+  <nav class="next-project" aria-label="More projects"><a href="../../#projects">← All projects</a><a href="../directional-line-crossing-counter/">Next project: Directional Line Crossing Counter →</a></nav>
 </main>
 <footer>
   <div class="container">
@@ -134,19 +137,45 @@ pip install -e .</code></pre></div><div class="terminal"><div class="terminal-ba
 (function(){
   var root=document.documentElement,btns=document.querySelectorAll('.theme-switch button');
   function apply(c){root.dataset.theme=c;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.choice===c))})}
-  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice)})});
+  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice);
+    btns.forEach(function(x){if(x!==b)x.focus()})})});  /* the pressed button is hidden by CSS: keep keyboard focus on the visible one */
   apply(root.dataset.theme||'light');
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     var code=b.closest('.terminal').querySelector('pre:not([hidden]) code').innerText;
     (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t},1400)}).catch(function(){});
   })});
-  document.querySelectorAll('[data-tabs]').forEach(function(box){box.querySelectorAll('[data-tab]').forEach(function(t){t.addEventListener('click',function(){
-    box.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});
-    box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
-  })})});
+  document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[data-tab]'));
+    function select(t,focus){
+      tabs.forEach(function(x){x.setAttribute('aria-selected',String(x===t));x.tabIndex=x===t?0:-1});
+      box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
+      if(focus)t.focus();
+    }
+    tabs.forEach(function(t,i){
+      t.tabIndex=i===0?0:-1;
+      t.addEventListener('click',function(){select(t)});
+      t.addEventListener('keydown',function(e){
+        var j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+        if(j===undefined)return;
+        e.preventDefault();select(tabs[(j+tabs.length)%tabs.length],true);
+      });
+    });
+  });
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pt=document.documentElement.lang.indexOf('pt')===0?['Pausar vídeo','Reproduzir vídeo','Pausar','Reproduzir']:['Pause video','Play video','Pause','Play'];
+  document.querySelectorAll('video').forEach(function(v){
+    v.removeAttribute('autoplay');
+    if(!still)v.controls=false;  /* reduced motion keeps the native controls and never autoplays */
+    var b=document.createElement('button');b.type='button';b.className='vid-toggle';
+    function sync(){var p=v.paused;b.textContent=p?pt[3]:pt[2];b.setAttribute('aria-label',p?pt[1]:pt[0])}
+    b.addEventListener('click',function(){if(v.paused){v.dataset.manual='';v.play().catch(function(){})}else{v.dataset.manual='paused';v.pause()}});
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+    v.parentNode.appendChild(b);
+  });
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.target.tagName==='VIDEO'){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()}
-    else if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}
+    var v=e.target;
+    if(v.tagName==='VIDEO'){if(!still){if(e.isIntersecting){if(v.dataset.manual!=='paused')v.play().catch(function(){})}else v.pause()}}
+    else if(e.isIntersecting){v.classList.add('is-seen');io.unobserve(v)}
   })},{threshold:.2}):null;
   document.querySelectorAll('video,.fig,.frames figure,.stats div').forEach(function(el){if(io){if(el.tagName!=='VIDEO')el.classList.add('reveal');io.observe(el)}});
 })();
