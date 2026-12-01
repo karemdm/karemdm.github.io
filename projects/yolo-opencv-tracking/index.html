@@ -6,17 +6,19 @@
 <meta name="theme-color" content="#f5f3ec">
 <title>YOLO + OpenCV Tracking | Karem Marcomini</title>
 <meta name="description" content="Multi-person tracking that gives each YOLOv8-detected person its own OpenCV single-object tracker and a persistent ID, matched to detections frame by frame by IoU.">
+<link rel="canonical" href="https://karemdm.github.io/projects/yolo-opencv-tracking/">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="YOLO + OpenCV Tracking | Karem Marcomini">
 <meta property="og:description" content="Multi-person tracking that gives each YOLOv8-detected person its own OpenCV single-object tracker and a persistent ID, matched to detections frame by frame by IoU.">
 <meta property="og:url" content="https://karemdm.github.io/projects/yolo-opencv-tracking/">
 <meta property="og:image" content="https://karemdm.github.io/assets/projects/yolo-opencv-tracking/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://karemdm.github.io/projects/yolo-opencv-tracking/">
 <link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/projects/yolo-opencv-tracking/">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../../assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function(){var c='light';try{c=localStorage.getItem('kdm.theme')==='dark'?'dark':'light'}catch(e){}
 document.documentElement.dataset.theme=c;})();
@@ -25,6 +27,7 @@ document.documentElement.dataset.theme=c;})();
 <link rel="stylesheet" href="../../assets/project.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="../../">Karem Marcomini</a>
@@ -32,76 +35,76 @@ document.documentElement.dataset.theme=c;})();
       <a href="../../#projects">Projects</a>
       <a href="https://github.com/karemdm/yolo-opencv-tracking" rel="noopener">GitHub</a>
     </nav>
-    <div class="lang-switch"><a href="./" aria-current="page" lang="en">EN</a><a href="../../../pt/projects/yolo-opencv-tracking/" lang="pt-BR" hreflang="pt-BR">PT</a></div>
+    <div class="lang-switch"><a href="./" aria-current="page" lang="en">EN</a><a href="../../pt/projects/yolo-opencv-tracking/" lang="pt-BR" hreflang="pt-BR">PT</a></div>
     <div class="theme-switch" role="group" aria-label="Color theme">
       <button type="button" data-choice="light" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
       <button type="button" data-choice="dark" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
 </header>
-<main class="container project">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / <span>YOLO + OpenCV Tracking</span></nav>
+<main id="main" class="container project">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../#projects">Projects</a> / <span aria-current="page">YOLO + OpenCV Tracking</span></nav>
   <div class="p-hero">
     <p class="meta"><span>Video analytics</span><span>CLI</span><span>AGPL-3.0</span></p>
     <h1>YOLO + OpenCV Tracking</h1>
     <p class="lede">YOLO is good at finding people in a frame; OpenCV trackers are good at following one box from frame to frame. This tool combines them: every detected person gets a tracker (KCF, CSRT, MIL and more) and a numeric ID, the trackers predict where each person went, and the new detections are matched to those predictions by IoU. Matched trackers are re-initialised on the fresh detection box, and a --stats file reports the unique IDs and per-frame counts.</p>
     <div class="btns"><a class="button button-primary" href="https://github.com/karemdm/yolo-opencv-tracking" rel="noopener">View code on GitHub</a><a class="button" href="../../#projects">← All projects</a></div>
   </div>
-  <figure class="demo"><div class="demo-frame"><video src="../../assets/projects/yolo-opencv-tracking/demo.mp4" poster="../../assets/projects/yolo-opencv-tracking/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Output video of the tracker on a daylight pedestrian crossing at Abbey Road, London: each person on the pavement and on the crossing keeps a box with a numbered ID."></video></div><figcaption>Output video written by the tool with the default KCF tracker (results/abbey_road_KCF.mp4) on samples/abbey_road_day_20s.mp4, 20 s and 600 frames. Footage: Abbey Road crossing live webcam on YouTube.</figcaption></figure>
+  <figure class="demo"><div class="demo-frame"><video src="../../assets/projects/yolo-opencv-tracking/demo.mp4" poster="../../assets/projects/yolo-opencv-tracking/poster.jpg" width="1280" height="720" controls muted loop playsinline preload="metadata" aria-label="Output video of the tracker on a daylight pedestrian crossing at Abbey Road, London: each person on the pavement and on the crossing keeps a box with a numbered ID."></video></div><figcaption>Output video written by the tool with the default KCF tracker (results/abbey_road_KCF.mp4) on samples/abbey_road_day_20s.mp4, 20 s and 600 frames. Footage: Abbey Road crossing live webcam on YouTube.</figcaption></figure>
   <dl class="stats"><div><dt>unique IDs with KCF on 600 frames</dt><dd>35</dd></div><div><dt>OpenCV tracker types: CSRT, KCF, MIL, MOSSE, MedianFlow, TLD, Boosting</dt><dd>7</dd></div><div><dt>IoU for a strong / intermediate match (defaults)</dt><dd>0.7 / 0.3</dd></div><div><dt>frames without a match before a tracker is removed</dt><dd>30</dd></div></dl>
   <ul class="chips p-stack" aria-label="Stack"><li>Python</li><li>Ultralytics YOLOv8</li><li>OpenCV trackers</li><li>NumPy</li><li>pytest</li></ul>
   <section class="section" id="s1"><div class="section-label">How it works</div><div>
 <h2><span class="sec-n">01</span>Trackers predict, YOLO corrects</h2>
 <p>For every frame, each active OpenCV tracker first predicts its box. YOLO then detects people, and every detection is scored by IoU against every prediction. Pairs that pass the thresholds are taken greedily from the highest IoU down. A matched tracker keeps its ID and is re-initialised on the detection box; a confident unmatched detection starts a new ID, and a tracker with no match for --track_buffer frames is removed.</p>
-<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 1226 160" role="img" aria-label="Per-frame pipeline of track_objects.py, in the order it runs">
+<figure class="fig"><div class="scroll-x" tabindex="0" role="region" aria-label="Per-frame pipeline of track_objects.py, in the order it runs"><svg class="diagram" viewBox="0 0 1292 160" role="img" aria-label="Per-frame pipeline of track_objects.py, in the order it runs">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
-<rect x="1" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<rect x="1" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
 <text x="14" y="30" class="d-num">01</text>
 <text x="14" y="54" class="d-title">Read frame</text>
 <text x="14" y="78" class="d-text">video file</text>
 <text x="14" y="96" class="d-text">one frame at a time</text>
-<line x1="178" y1="75" x2="207" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="211" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="224" y="30" class="d-num">02</text>
-<text x="224" y="54" class="d-title">Trackers predict</text>
-<text x="224" y="78" class="d-text">every OpenCV tracker</text>
-<text x="224" y="96" class="d-text">update fails: keep</text>
-<text x="224" y="114" class="d-text">the last box</text>
-<line x1="388" y1="75" x2="417" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="421" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="434" y="30" class="d-num">03</text>
-<text x="434" y="54" class="d-title">YOLO detects</text>
-<text x="434" y="78" class="d-text">person class only</text>
-<text x="434" y="96" class="d-text">confidence ≥ --conf</text>
-<text x="434" y="114" class="d-text">(default 0.25)</text>
-<line x1="598" y1="75" x2="627" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="631" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="644" y="30" class="d-num">04</text>
-<text x="644" y="54" class="d-title">Greedy IoU match</text>
-<text x="644" y="78" class="d-text">strong IoU ≥ 0.7</text>
-<text x="644" y="96" class="d-text">intermediate &gt; 0.3</text>
-<text x="644" y="114" class="d-text">best IoU first</text>
-<line x1="808" y1="75" x2="837" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="841" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="854" y="30" class="d-num">05</text>
-<text x="854" y="54" class="d-title">Update trackers</text>
-<text x="854" y="78" class="d-text">matched: re-init on</text>
-<text x="854" y="96" class="d-text">the detection box</text>
-<text x="854" y="114" class="d-text">unmatched: lost + 1</text>
-<line x1="1018" y1="75" x2="1047" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="1051" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-<text x="1064" y="30" class="d-num">06</text>
-<text x="1064" y="54" class="d-title">New IDs, clean up</text>
-<text x="1064" y="78" class="d-text">new ID if conf ≥ 0.5</text>
-<text x="1064" y="96" class="d-text">remove after 30</text>
-<text x="1064" y="114" class="d-text">frames without match</text>
+<line x1="189" y1="75" x2="218" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="222" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="235" y="30" class="d-num">02</text>
+<text x="235" y="54" class="d-title">Trackers predict</text>
+<text x="235" y="78" class="d-text">every OpenCV tracker</text>
+<text x="235" y="96" class="d-text">update fails: keep</text>
+<text x="235" y="114" class="d-text">the last box</text>
+<line x1="410" y1="75" x2="439" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="443" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="456" y="30" class="d-num">03</text>
+<text x="456" y="54" class="d-title">YOLO detects</text>
+<text x="456" y="78" class="d-text">person class only</text>
+<text x="456" y="96" class="d-text">confidence ≥ --conf</text>
+<text x="456" y="114" class="d-text">(default 0.25)</text>
+<line x1="631" y1="75" x2="660" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="664" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="677" y="30" class="d-num">04</text>
+<text x="677" y="54" class="d-title">Greedy IoU match</text>
+<text x="677" y="78" class="d-text">strong IoU ≥ 0.7</text>
+<text x="677" y="96" class="d-text">intermediate &gt; 0.3</text>
+<text x="677" y="114" class="d-text">best IoU first</text>
+<line x1="852" y1="75" x2="881" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="885" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="898" y="30" class="d-num">05</text>
+<text x="898" y="54" class="d-title">Update trackers</text>
+<text x="898" y="78" class="d-text">matched: re-init on</text>
+<text x="898" y="96" class="d-text">the detection box</text>
+<text x="898" y="114" class="d-text">unmatched: lost + 1</text>
+<line x1="1073" y1="75" x2="1102" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1106" y="5" width="185" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="1119" y="30" class="d-num">06</text>
+<text x="1119" y="54" class="d-title">New IDs, clean up</text>
+<text x="1119" y="78" class="d-text">new ID if conf ≥ 0.5</text>
+<text x="1119" y="96" class="d-text">remove after 30</text>
+<text x="1119" y="114" class="d-text">frames without match</text>
 </svg></div><figcaption>Fig. 01 · Per-frame pipeline of track_objects.py, in the order it runs</figcaption></figure>
 <dl class="defs"><div><dt>Greedy association</dt><dd>Matches are taken from the highest IoU down, so the result does not depend on the order of the detections and a tracker is never matched twice.</dd></div><div><dt>Re-initialisation</dt><dd>A matched tracker is re-initialised on its detection box, which keeps it on the person and leaves fewer detections unmatched. --no_reinit turns it off.</dd></div><div><dt>Only confirmed boxes are drawn</dt><dd>Boxes and ID n labels are drawn for matched detections; a tracker that is coasting without a detection is not drawn.</dd></div><div><dt>Choice of tracker</dt><dd>CSRT is the most accurate but slower, KCF is the default speed/accuracy trade-off, MIL is robust to partial occlusion; MOSSE, MedianFlow, TLD and Boosting are legacy options. The choices depend on the OpenCV build.</dd></div></dl>
 
 </div></section><section class="section" id="s2"><div class="section-label">Results</div><div>
 <h2><span class="sec-n">02</span>The same crossing, four runs</h2>
 <p>Unique IDs created over the 600 frames of the Abbey Road sample with yolov8n.pt and the default thresholds. The scene has at most 17 detections per frame, so fewer IDs means fewer people were given a second ID.</p>
-<figure class="fig"><svg class="chart" viewBox="0 0 900 186" role="img" aria-label="Unique IDs on samples/abbey_road_day_20s.mp4 (600 frames), lower is better">
+<figure class="fig"><div class="scroll-x" tabindex="0" role="region" aria-label="Unique IDs on samples/abbey_road_day_20s.mp4 (600 frames), lower is better"><svg class="chart" viewBox="0 0 900 186" role="img" aria-label="Unique IDs on samples/abbey_road_day_20s.mp4 (600 frames), lower is better">
 <text x="208" y="25" class="c-label" text-anchor="end">KCF</text>
 <rect x="220" y="5" width="508.3" height="30" rx="3" fill="var(--ok)"/>
 <text x="736.3" y="25" class="c-label">35</text>
@@ -114,22 +117,22 @@ document.documentElement.dataset.theme=c;})();
 <text x="208" y="157" class="c-label" text-anchor="end">MIL</text>
 <rect x="220" y="137" width="493.8" height="30" rx="3" fill="var(--accent)"/>
 <text x="721.8" y="157" class="c-label">34</text>
-</svg><figcaption>Fig. 03 · Unique IDs on samples/abbey_road_day_20s.mp4 (600 frames), lower is better</figcaption></figure>
-<div class="frames"><figure><img src="../../assets/projects/yolo-opencv-tracking/step-1.jpg" alt="Frame from results/abbey_road_KCF.mp4: each person keeps a numbered box" loading="lazy" width="640" height="360"><figcaption>Frame from results/abbey_road_KCF.mp4: each person keeps a numbered box</figcaption></figure><figure><img src="../../assets/projects/yolo-opencv-tracking/step-2.jpg" alt="Later in the same KCF run: people on the pavement keep the same IDs" loading="lazy" width="640" height="360"><figcaption>Later in the same KCF run: people on the pavement keep the same IDs</figcaption></figure><figure><img src="../../assets/projects/yolo-opencv-tracking/step-3.jpg" alt="Frame from results/abbey_road_KCF.mp4, the default tracker" loading="lazy" width="640" height="360"><figcaption>Frame from results/abbey_road_KCF.mp4, the default tracker</figcaption></figure></div>
+</svg></div><figcaption>Fig. 02 · Unique IDs on samples/abbey_road_day_20s.mp4 (600 frames), lower is better</figcaption></figure>
+<div class="frames"><figure><img src="../../assets/projects/yolo-opencv-tracking/step-1.jpg" alt="Frame from results/abbey_road_KCF.mp4: each person keeps a numbered box" loading="lazy" decoding="async" width="640" height="360"><figcaption>Frame from results/abbey_road_KCF.mp4: each person keeps a numbered box</figcaption></figure><figure><img src="../../assets/projects/yolo-opencv-tracking/step-2.jpg" alt="Later in the same KCF run: people on the pavement keep the same IDs" loading="lazy" decoding="async" width="640" height="360"><figcaption>Later in the same KCF run: people on the pavement keep the same IDs</figcaption></figure><figure><img src="../../assets/projects/yolo-opencv-tracking/step-3.jpg" alt="Frame from results/abbey_road_KCF.mp4, the default tracker" loading="lazy" decoding="async" width="640" height="360"><figcaption>Frame from results/abbey_road_KCF.mp4, the default tracker</figcaption></figure></div>
 <div class="scroll-x"><table class="data-table"><thead><tr><th>Run</th><th>Unique IDs</th><th>Detections per frame (mean / max)</th><th>Matched per frame (mean)</th><th>Active trackers per frame (mean / max)</th></tr></thead><tbody><tr><td data-label="Run"><b>KCF</b></td><td data-label="Unique IDs"><b>35</b></td><td data-label="Detections per frame (mean / max)">11.9 / 17</td><td data-label="Matched per frame (mean)">10.9</td><td data-label="Active trackers per frame (mean / max)">12.8 / 16</td></tr><tr><td data-label="Run">KCF, <code>--no_reinit</code></td><td data-label="Unique IDs">42</td><td data-label="Detections per frame (mean / max)">11.9 / 17</td><td data-label="Matched per frame (mean)">10.7</td><td data-label="Active trackers per frame (mean / max)">13.0 / 16</td></tr><tr><td data-label="Run">CSRT</td><td data-label="Unique IDs">34</td><td data-label="Detections per frame (mean / max)">11.9 / 17</td><td data-label="Matched per frame (mean)">10.9</td><td data-label="Active trackers per frame (mean / max)">12.9 / 16</td></tr><tr><td data-label="Run">MIL</td><td data-label="Unique IDs">34</td><td data-label="Detections per frame (mean / max)">11.9 / 17</td><td data-label="Matched per frame (mean)">10.9</td><td data-label="Active trackers per frame (mean / max)">12.8 / 16</td></tr></tbody></table></div>
 <p class="note">Re-initialising matched trackers on their detection keeps them on the person, so fewer detections are left unmatched and start a new ID. In the frames checked across the clip, people standing on the pavement keep the same ID throughout; the rider on the motorbike is not detected.</p>
 
 </div></section><section class="section" id="s3"><div class="section-label">Run it</div><div>
 <h2><span class="sec-n">03</span>Three steps to try it</h2>
-<div class="terminal" data-tabs><div class="terminal-bar"><span>install</span><span class="os-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copy</button></div><pre data-pane="0"><code>git clone https://github.com/karemdm/yolo-opencv-tracking.git
+<div class="terminal" data-tabs><div class="terminal-bar"><span>install</span><span class="os-tabs" role="tablist" aria-label="Operating system"><button type="button" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copy</button></div><pre role="tabpanel" id="pane-0" aria-labelledby="tab-0" data-pane="0"><code>git clone https://github.com/karemdm/yolo-opencv-tracking.git
 cd yolo-opencv-tracking
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt</code></pre><pre data-pane="1" hidden><code>git clone https://github.com/karemdm/yolo-opencv-tracking.git
+pip install -r requirements.txt</code></pre><pre role="tabpanel" id="pane-1" aria-labelledby="tab-1" data-pane="1" hidden><code>git clone https://github.com/karemdm/yolo-opencv-tracking.git
 cd yolo-opencv-tracking
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-pip install -r requirements.txt</code></pre><pre data-pane="2" hidden><code>git clone https://github.com/karemdm/yolo-opencv-tracking.git
+pip install -r requirements.txt</code></pre><pre role="tabpanel" id="pane-2" aria-labelledby="tab-2" data-pane="2" hidden><code>git clone https://github.com/karemdm/yolo-opencv-tracking.git
 cd yolo-opencv-tracking
 python -m venv .venv
 .venv\Scripts\activate.bat
@@ -138,7 +141,7 @@ pip install -r requirements.txt</code></pre></div><div class="terminal"><div cla
 <h2><span class="sec-n">04</span>Why it is built this way</h2>
 <div class="grid"><article class="card"><h3>Detector plus tracker</h3><p>YOLO finds people but has no memory; the OpenCV trackers follow a box but drift. Matching the two each frame gives persistent IDs without training a re-identification model.</p></article><article class="card"><h3>Strong and intermediate thresholds</h3><p>A pair is a match when its IoU reaches --track_high_thresh, or reaches --track_low_thresh and exceeds --match_thresh, with defaults 0.7, 0.3 and 0.3.</p></article><article class="card"><h3>A guard for new tracks</h3><p>An unmatched detection starts a new ID only if its confidence is at least --new_track_thresh (0.5) and its box is at least 8 px wide and tall, because OpenCV's MIL tracker hangs on boxes of a few pixels.</p></article><article class="card"><h3>IDs are never reused</h3><p>A tracker without a match for --track_buffer consecutive frames (default 30) is removed, and its ID is not given to anyone else.</p></article><article class="card"><h3>Known limits, stated</h3><p>There is no appearance model, so two people who cross can exchange IDs, and association is greedy rather than a globally optimal Hungarian assignment.</p></article><article class="card"><h3>Tested without weights</h3><p>The tests use synthetic frames and fake models, trackers, captures and writers, so they need no video, no YOLO weights and no inference.</p></article></div>
 </div></section>
-  <nav class="next-project"><a href="../../#projects">← All projects</a><a href="../video-frame-picker/">Next project: Video Frame Picker →</a></nav>
+  <nav class="next-project" aria-label="More projects"><a href="../../#projects">← All projects</a><a href="../video-frame-picker/">Next project: Video Frame Picker →</a></nav>
 </main>
 <footer>
   <div class="container">
@@ -149,19 +152,45 @@ pip install -r requirements.txt</code></pre></div><div class="terminal"><div cla
 (function(){
   var root=document.documentElement,btns=document.querySelectorAll('.theme-switch button');
   function apply(c){root.dataset.theme=c;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.choice===c))})}
-  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice)})});
+  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice);
+    btns.forEach(function(x){if(x!==b)x.focus()})})});  /* the pressed button is hidden by CSS: keep keyboard focus on the visible one */
   apply(root.dataset.theme||'light');
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     var code=b.closest('.terminal').querySelector('pre:not([hidden]) code').innerText;
     (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){var t=b.textContent;b.textContent='Copied';setTimeout(function(){b.textContent=t},1400)}).catch(function(){});
   })});
-  document.querySelectorAll('[data-tabs]').forEach(function(box){box.querySelectorAll('[data-tab]').forEach(function(t){t.addEventListener('click',function(){
-    box.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});
-    box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
-  })})});
+  document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[data-tab]'));
+    function select(t,focus){
+      tabs.forEach(function(x){x.setAttribute('aria-selected',String(x===t));x.tabIndex=x===t?0:-1});
+      box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
+      if(focus)t.focus();
+    }
+    tabs.forEach(function(t,i){
+      t.tabIndex=i===0?0:-1;
+      t.addEventListener('click',function(){select(t)});
+      t.addEventListener('keydown',function(e){
+        var j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+        if(j===undefined)return;
+        e.preventDefault();select(tabs[(j+tabs.length)%tabs.length],true);
+      });
+    });
+  });
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pt=document.documentElement.lang.indexOf('pt')===0?['Pausar vídeo','Reproduzir vídeo','Pausar','Reproduzir']:['Pause video','Play video','Pause','Play'];
+  document.querySelectorAll('video').forEach(function(v){
+    v.removeAttribute('autoplay');
+    if(!still)v.controls=false;  /* reduced motion keeps the native controls and never autoplays */
+    var b=document.createElement('button');b.type='button';b.className='vid-toggle';
+    function sync(){var p=v.paused;b.textContent=p?pt[3]:pt[2];b.setAttribute('aria-label',p?pt[1]:pt[0])}
+    b.addEventListener('click',function(){if(v.paused){v.dataset.manual='';v.play().catch(function(){})}else{v.dataset.manual='paused';v.pause()}});
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+    v.parentNode.appendChild(b);
+  });
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.target.tagName==='VIDEO'){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()}
-    else if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}
+    var v=e.target;
+    if(v.tagName==='VIDEO'){if(!still){if(e.isIntersecting){if(v.dataset.manual!=='paused')v.play().catch(function(){})}else v.pause()}}
+    else if(e.isIntersecting){v.classList.add('is-seen');io.unobserve(v)}
   })},{threshold:.2}):null;
   document.querySelectorAll('video,.fig,.frames figure,.stats div').forEach(function(el){if(io){if(el.tagName!=='VIDEO')el.classList.add('reveal');io.observe(el)}});
 })();

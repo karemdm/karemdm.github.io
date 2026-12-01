@@ -7,18 +7,23 @@
 <title>Karem Daiane Marcomini, Ph.D. | Senior AI &amp; Computer Vision Engineer</title>
 <meta name="description" content="Portfolio of Karem Daiane Marcomini, Ph.D. in Sciences: Senior AI and Computer Vision Engineer bridging academic research and industrial deep learning solutions.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Karem Daiane Marcomini, Ph.D. | Senior AI &amp; Computer Vision Engineer">
 <meta property="og:description" content="Senior AI and Computer Vision Engineer with over 10 years of experience. End-to-end deep learning pipelines, from data processing to production deployment.">
 <meta property="og:url" content="https://karemdm.github.io/">
-<meta property="og:image" content="https://karemdm.github.io/assets/karem.gif">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://karemdm.github.io/assets/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Karem Daiane Marcomini, Ph.D. - Senior AI &amp; Computer Vision Engineer - karemdm.github.io">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://karemdm.github.io/assets/og-home.png">
+<link rel="canonical" href="https://karemdm.github.io/">
 <link rel="alternate" hreflang="en" href="https://karemdm.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/">
 <link rel="alternate" hreflang="x-default" href="https://karemdm.github.io/">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function(){var c='light';try{c=localStorage.getItem('kdm.theme')==='dark'?'dark':'light'}catch(e){}
 document.documentElement.dataset.theme=c;})();
@@ -26,6 +31,7 @@ document.documentElement.dataset.theme=c;})();
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
+<a class="skip-link" href="#top">Skip to content</a>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="#top">Karem Marcomini</a>
@@ -391,6 +397,7 @@ document.documentElement.dataset.theme=c;})();
   btns.forEach(function(b){b.addEventListener('click',function(){
     try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}
     apply(b.dataset.choice);
+    btns.forEach(function(x){if(x!==b)x.focus()});
   })});
   apply(root.dataset.theme||'light');
 })();

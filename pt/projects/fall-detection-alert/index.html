@@ -6,17 +6,19 @@
 <meta name="theme-color" content="#f5f3ec">
 <title>Fall Detection Alert | Karem Marcomini</title>
 <meta name="description" content="Detecção de quedas por regras sobre os pontos-chave de pose do YOLO, com rastreamento de várias pessoas e máquina de estados por pessoa. Sem treino, roda em CPU.">
+<link rel="canonical" href="https://karemdm.github.io/pt/projects/fall-detection-alert/">
 <meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="Fall Detection Alert | Karem Marcomini">
 <meta property="og:description" content="Detecção de quedas por regras sobre os pontos-chave de pose do YOLO, com rastreamento de várias pessoas e máquina de estados por pessoa. Sem treino, roda em CPU.">
 <meta property="og:url" content="https://karemdm.github.io/pt/projects/fall-detection-alert/">
 <meta property="og:image" content="https://karemdm.github.io/assets/projects/fall-detection-alert/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" hreflang="en" href="https://karemdm.github.io/projects/fall-detection-alert/">
 <link rel="alternate" hreflang="pt-BR" href="https://karemdm.github.io/pt/projects/fall-detection-alert/">
 <link rel="icon" href="https://avatars.githubusercontent.com/u/72208245?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="../../../assets/fonts/ibm-plex-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 (function(){var c='light';try{c=localStorage.getItem('kdm.theme')==='dark'?'dark':'light'}catch(e){}
 document.documentElement.dataset.theme=c;})();
@@ -25,6 +27,7 @@ document.documentElement.dataset.theme=c;})();
 <link rel="stylesheet" href="../../../assets/project.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Ir para o conteúdo</a>
 <header class="site-header">
   <div class="container">
     <a class="brand" href="../../../pt/">Karem Marcomini</a>
@@ -39,101 +42,104 @@ document.documentElement.dataset.theme=c;})();
     </div>
   </div>
 </header>
-<main class="container project">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../pt/">Início</a> / <a href="../../../pt/#projects">Projetos</a> / <span>Fall Detection Alert</span></nav>
+<main id="main" class="container project">
+  <nav class="crumbs" aria-label="Trilha de navegação"><a href="../../../pt/">Início</a> / <a href="../../../pt/#projects">Projetos</a> / <span aria-current="page">Fall Detection Alert</span></nav>
   <div class="p-hero">
     <p class="meta"><span>Análise de vídeo</span><span>CLI</span><span>AGPL-3.0</span></p>
     <h1>Fall Detection Alert</h1>
     <p class="lede">Gera um alerta cerca de um segundo depois de a pessoa ficar deitada no chão após uma queda. Pontos-chave de pose do YOLO e rastreamento de várias pessoas alimentam uma pequena máquina de estados por pessoa, guiada por regras legíveis: ângulo do tronco, formato do corpo e velocidade do quadril. Sem dados de treino e sem GPU: roda na CPU de um notebook e explica cada alerta que gera.</p>
     <div class="btns"><a class="button button-primary" href="https://github.com/karemdm/fall-detection-alert" rel="noopener">Ver código no GitHub</a><a class="button" href="../../../pt/#projects">← Todos os projetos</a></div>
   </div>
-  <figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/fall-detection-alert/demo.mp4" poster="../../../assets/projects/fall-detection-alert/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Gravação de tela: o comando fall-alert roda no terminal enquanto a janela de prévia mostra uma pessoa andando, caindo e a faixa vermelha FALL ALERT."></video></div><figcaption>O comando rodando de ponta a ponta: prévia ao vivo em cima, log e JSON de eventos embaixo. Gravado na CPU de um notebook, com carregamento do modelo e processamento acelerados. Imagens: GMDCSA24 (MIT).</figcaption></figure>
+  <figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/fall-detection-alert/demo.mp4" poster="../../../assets/projects/fall-detection-alert/poster.jpg" width="1440" height="1080" controls muted loop playsinline preload="metadata" aria-label="Gravação de tela: o comando fall-alert roda no terminal enquanto a janela de prévia mostra uma pessoa andando, caindo e a faixa vermelha FALL ALERT."></video></div><figcaption>O comando rodando de ponta a ponta: prévia ao vivo em cima, log e JSON de eventos embaixo. Gravado na CPU de um notebook, com carregamento do modelo e processamento acelerados. Imagens: GMDCSA24 (MIT).</figcaption></figure>
   <dl class="stats"><div><dt>quedas detectadas na compilação</dt><dd>9 / 9</dd></div><div><dt>alarmes falsos nos clipes de teste</dt><dd>0</dd></div><div><dt>de postura deitada até o alerta disparar</dt><dd>~1 s</dd></div><div><dt>imagens de treino</dt><dd>0</dd></div></dl>
   <ul class="chips p-stack" aria-label="Stack"><li>Python</li><li>Ultralytics YOLO11-pose</li><li>ByteTrack / BoT-SORT</li><li>OpenCV</li><li>NumPy</li><li>pytest</li></ul>
   <section class="section" id="s1"><div class="section-label">Como funciona</div><div>
 <h2><span class="sec-n">01</span>Entram pontos-chave de pose, saem alertas explicáveis</h2>
 <p>Cada frame passa por um modelo de pose com rastreador, então cada pessoa mantém um ID. A partir dos ombros e do quadril, o pipeline calcula três atributos simples, e uma máquina de estados por pessoa só gera o alerta depois que a postura deitada se mantém, o que filtra abaixar, sentar e agachar rapidamente.</p>
-<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 1226 160" role="img" aria-label="Pipeline de processamento, do frame do vídeo às saídas">
+<figure class="fig"><div class="scroll-x" tabindex="0" role="region" aria-label="Pipeline de processamento, do frame do vídeo às saídas"><svg class="diagram" viewBox="0 0 1346 160" role="img" aria-label="Pipeline de processamento, do frame do vídeo às saídas">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker></defs>
-<rect x="1" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<rect x="1" y="5" width="194" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
 <text x="14" y="30" class="d-num">01</text>
 <text x="14" y="54" class="d-title">Frame do vídeo</text>
 <text x="14" y="78" class="d-text">qualquer MP4 / câmera</text>
 <text x="14" y="96" class="d-text">tempo t do frame</text>
-<line x1="178" y1="75" x2="207" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="211" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="224" y="30" class="d-num">02</text>
-<text x="224" y="54" class="d-title">YOLO11n-pose</text>
-<text x="224" y="78" class="d-text">+ IDs do ByteTrack</text>
-<text x="224" y="96" class="d-text">caixa + 17 pontos</text>
-<text x="224" y="114" class="d-text">por pessoa</text>
-<line x1="388" y1="75" x2="417" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="421" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="434" y="30" class="d-num">03</text>
-<text x="434" y="54" class="d-title">Filtro de pontos</text>
-<text x="434" y="78" class="d-text">ombros / quadril</text>
-<text x="434" y="96" class="d-text">conf ≥ 0,5</text>
-<text x="434" y="114" class="d-text">senão só a caixa</text>
-<line x1="598" y1="75" x2="627" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="631" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="644" y="30" class="d-num">04</text>
-<text x="644" y="54" class="d-title">Atributos</text>
-<text x="644" y="78" class="d-text">ângulo do tronco θ</text>
-<text x="644" y="96" class="d-text">proporção l/a</text>
-<text x="644" y="114" class="d-text">velocidade v</text>
-<line x1="808" y1="75" x2="837" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="841" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
-<text x="854" y="30" class="d-num">05</text>
-<text x="854" y="54" class="d-title">Máquina de estados</text>
-<text x="854" y="78" class="d-text">uma por pessoa</text>
-<text x="854" y="96" class="d-text">filtro, reparo de ID</text>
-<text x="854" y="114" class="d-text">limiares de tempo</text>
-<line x1="1018" y1="75" x2="1047" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
-<rect x="1051" y="5" width="174" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
-<text x="1064" y="30" class="d-num">06</text>
-<text x="1064" y="54" class="d-title">Saídas</text>
-<text x="1064" y="78" class="d-text">MP4 anotado</text>
-<text x="1064" y="96" class="d-text">JSON de eventos</text>
-<text x="1064" y="114" class="d-text">CSV de traço</text>
+<line x1="198" y1="75" x2="227" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="231" y="5" width="194" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="244" y="30" class="d-num">02</text>
+<text x="244" y="54" class="d-title">YOLO11n-pose</text>
+<text x="244" y="78" class="d-text">+ IDs do ByteTrack</text>
+<text x="244" y="96" class="d-text">caixa + 17 pontos</text>
+<text x="244" y="114" class="d-text">por pessoa</text>
+<line x1="428" y1="75" x2="457" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="461" y="5" width="194" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="474" y="30" class="d-num">03</text>
+<text x="474" y="54" class="d-title">Filtro de pontos</text>
+<text x="474" y="78" class="d-text">ombros / quadril</text>
+<text x="474" y="96" class="d-text">conf ≥ 0,5</text>
+<text x="474" y="114" class="d-text">senão só a caixa</text>
+<line x1="658" y1="75" x2="687" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="691" y="5" width="194" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="704" y="30" class="d-num">04</text>
+<text x="704" y="54" class="d-title">Atributos</text>
+<text x="704" y="78" class="d-text">ângulo do tronco θ</text>
+<text x="704" y="96" class="d-text">proporção l/a</text>
+<text x="704" y="114" class="d-text">velocidade v</text>
+<line x1="888" y1="75" x2="917" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="921" y="5" width="194" height="140" rx="4" fill="var(--surface)" stroke="var(--line)" stroke-width="1"/>
+<text x="934" y="30" class="d-num">05</text>
+<text x="934" y="54" class="d-title">Máquina de estados</text>
+<text x="934" y="78" class="d-text">uma por pessoa</text>
+<text x="934" y="96" class="d-text">filtro, reparo de ID</text>
+<text x="934" y="114" class="d-text">limiares de tempo</text>
+<line x1="1118" y1="75" x2="1147" y2="75" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#ah)"/>
+<rect x="1151" y="5" width="194" height="140" rx="4" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="1164" y="30" class="d-num">06</text>
+<text x="1164" y="54" class="d-title">Saídas</text>
+<text x="1164" y="78" class="d-text">MP4 anotado</text>
+<text x="1164" y="96" class="d-text">JSON de eventos</text>
+<text x="1164" y="114" class="d-text">CSV de traço</text>
 </svg></div><figcaption>Fig. 01 · Pipeline de processamento, do frame do vídeo às saídas</figcaption></figure>
 <p>A máquina de estados é o que segura os alarmes falsos: depois da queda, a postura deitada precisa durar um segundo para o alerta disparar, e o alerta se encerra sozinho quando a pessoa se levanta.</p>
-<figure class="fig"><div class="scroll-x"><svg class="diagram" viewBox="0 0 876 250" role="img" aria-label="Máquina de estados por pessoa, com os limiares padrão">
+<figure class="fig"><div class="scroll-x" tabindex="0" role="region" aria-label="Máquina de estados por pessoa, com os limiares padrão"><svg class="diagram" viewBox="0 0 976 200" role="img" aria-label="Máquina de estados por pessoa, com os limiares padrão">
 <defs><marker id="sh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>
+<g transform="translate(23 0)">
 <rect x="1" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--ok)" stroke-width="2"/>
 <circle cx="24" cy="120" r="6" fill="var(--ok)"/>
 <text x="38" y="125" class="d-title">UPRIGHT</text>
 <text x="75" y="172" class="d-text" text-anchor="middle">em pé ou andando</text>
-<rect x="243" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--warn)" stroke-width="2"/>
-<circle cx="266" cy="120" r="6" fill="var(--warn)"/>
-<text x="280" y="125" class="d-title">FALLING</text>
-<text x="317" y="172" class="d-text" text-anchor="middle">queda rápida ou inclinação</text>
-<rect x="485" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-<circle cx="508" cy="120" r="6" fill="var(--accent)"/>
-<text x="522" y="125" class="d-title">FALLEN</text>
-<text x="559" y="172" class="d-text" text-anchor="middle">postura deitada</text>
-<rect x="727" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
-<circle cx="750" cy="120" r="6" fill="var(--accent)"/>
-<text x="764" y="125" class="d-title">ALERT</text>
-<text x="801" y="172" class="d-text" text-anchor="middle">evento registrado</text>
-<line x1="152" y1="120" x2="239" y2="120" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>
-<text x="196" y="82" class="d-edge" text-anchor="middle">v ≥ 0,8 a/s</text>
-<text x="196" y="68" class="d-edge" text-anchor="middle">ou θ ≥ 45°</text>
-<line x1="394" y1="120" x2="481" y2="120" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>
-<text x="438" y="82" class="d-edge" text-anchor="middle">θ ≥ 60°</text>
-<text x="438" y="68" class="d-edge" text-anchor="middle">ou l/a ≥ 1,2</text>
-<line x1="636" y1="120" x2="723" y2="120" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>
-<text x="680" y="82" class="d-edge" text-anchor="middle">mantido 1,0 s</text>
-<path d="M317 90 V44 H75 V89" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>
-<text x="196" y="38" class="d-edge" text-anchor="middle">sem deitar por 2 s</text>
-<path d="M801 90 V18 H75 V89" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>
-<text x="438" y="12" class="d-edge" text-anchor="middle">em pé por 2 s</text>
-</svg></div><figcaption>Fig. 02 · Máquina de estados por pessoa, com os limiares padrão</figcaption></figure>
+<rect x="261" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--warn)" stroke-width="2"/>
+<circle cx="284" cy="120" r="6" fill="var(--warn)"/>
+<text x="298" y="125" class="d-title">FALLING</text>
+<text x="335" y="172" class="d-text" text-anchor="middle">queda rápida ou inclinação</text>
+<rect x="521" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="544" cy="120" r="6" fill="var(--accent)"/>
+<text x="558" y="125" class="d-title">FALLEN</text>
+<text x="595" y="172" class="d-text" text-anchor="middle">postura deitada</text>
+<rect x="781" y="92" width="148" height="56" rx="28" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>
+<circle cx="804" cy="120" r="6" fill="var(--accent)"/>
+<text x="818" y="125" class="d-title">ALERT</text>
+<text x="855" y="172" class="d-text" text-anchor="middle">evento registrado</text>
+<line x1="152" y1="120" x2="257" y2="120" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>
+<text x="205" y="82" class="d-edge" text-anchor="middle">v ≥ 0,8 a/s</text>
+<text x="205" y="68" class="d-edge" text-anchor="middle">ou θ ≥ 45°</text>
+<line x1="412" y1="120" x2="517" y2="120" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>
+<text x="465" y="82" class="d-edge" text-anchor="middle">θ ≥ 60°</text>
+<text x="465" y="68" class="d-edge" text-anchor="middle">ou l/a ≥ 1,2</text>
+<line x1="672" y1="120" x2="777" y2="120" stroke="var(--muted)" stroke-width="1.4" marker-end="url(#sh)"/>
+<text x="725" y="82" class="d-edge" text-anchor="middle">mantido 1,0 s</text>
+<path d="M830 90 V18 H100 V89" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>
+<text x="465" y="12" class="d-edge" text-anchor="middle">em pé por 2 s</text>
+<path d="M570 90 V44 H360 V89" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>
+<text x="465" y="38" class="d-edge" text-anchor="middle">sem deitar &gt; 0,3 s</text>
+<path d="M310 90 V44 H120 V89" fill="none" stroke="var(--muted)" stroke-dasharray="4 4" stroke-width="1.2" marker-end="url(#sh)"/>
+<text x="215" y="38" class="d-edge" text-anchor="middle">sem deitar por 2 s</text>
+</g></svg></div><figcaption>Fig. 02 · Máquina de estados por pessoa, com os limiares padrão</figcaption></figure>
 <dl class="defs"><div><dt>Ângulo do tronco θ</dt><dd>Ângulo da linha ombro-quadril em relação à vertical: cerca de 0° em pé, cerca de 90° deitado.</dd></div><div><dt>Proporção l/a</dt><dd>Largura sobre altura da caixa da pessoa; é o recurso quando ombros ou quadril estão ocultos.</dd></div><div><dt>Velocidade do quadril v</dt><dd>Velocidade de descida do quadril em alturas do corpo por segundo, independente da distância até a câmera.</dd></div></dl>
 
 </div></section><section class="section" id="s2"><div class="section-label">Resultados</div><div>
 <h2><span class="sec-n">02</span>O que as regras enxergam durante uma queda</h2>
 <p>O gráfico abaixo é o traço real gravado com <code>--trace-csv</code> para o clipe da demonstração. O ângulo do tronco passa de 45° quando a pessoa cai, o estado vai para FALLEN quase na hora e o alerta abre um segundo depois, em 3,31 s.</p>
-<figure class="fig"><svg class="chart" viewBox="0 0 900 358" role="img" aria-label="Traço dos atributos da pessoa #1 no clipe GMDCSA24 fall-05, com o estado como faixas de fundo">
+<figure class="fig"><div class="scroll-x" tabindex="0" role="region" aria-label="Traço dos atributos da pessoa #1 no clipe GMDCSA24 fall-05, com o estado como faixas de fundo"><svg class="chart" viewBox="0 0 900 358" role="img" aria-label="Traço dos atributos da pessoa #1 no clipe GMDCSA24 fall-05, com o estado como faixas de fundo">
 <rect x="46.0" y="14" width="328.5" height="170" fill="var(--ok)" opacity=".12"/>
 <rect x="46.0" y="218" width="328.5" height="110" fill="var(--ok)" opacity=".12"/>
 <text x="50.0" y="27" class="c-band">UPRIGHT</text>
@@ -175,29 +181,29 @@ document.documentElement.dataset.theme=c;})();
 <text x="479.7" y="346" class="c-axis" text-anchor="middle">3 s</text>
 <text x="624.3" y="346" class="c-axis" text-anchor="middle">4 s</text>
 <text x="768.9" y="346" class="c-axis" text-anchor="middle">5 s</text>
-</svg><figcaption>Fig. 03 · Traço dos atributos da pessoa #1 no clipe GMDCSA24 fall-05, com o estado como faixas de fundo</figcaption></figure>
-<div class="frames"><figure><img src="../../../assets/projects/fall-detection-alert/step-1.jpg" alt="1,2 s · em pé, caixa verde" loading="lazy" width="640" height="360"><figcaption>1,2 s · em pé, caixa verde</figcaption></figure><figure><img src="../../../assets/projects/fall-detection-alert/step-2.jpg" alt="2,6 s · caída, caixa vermelha" loading="lazy" width="640" height="360"><figcaption>2,6 s · caída, caixa vermelha</figcaption></figure><figure><img src="../../../assets/projects/fall-detection-alert/step-3.jpg" alt="4,2 s · faixa de alerta aberta" loading="lazy" width="640" height="360"><figcaption>4,2 s · faixa de alerta aberta</figcaption></figure></div>
+</svg></div><figcaption>Fig. 03 · Traço dos atributos da pessoa #1 no clipe GMDCSA24 fall-05, com o estado como faixas de fundo</figcaption></figure>
+<div class="frames"><figure><img src="../../../assets/projects/fall-detection-alert/step-1.jpg" alt="1,2 s · em pé, caixa verde" loading="lazy" decoding="async" width="640" height="360"><figcaption>1,2 s · em pé, caixa verde</figcaption></figure><figure><img src="../../../assets/projects/fall-detection-alert/step-2.jpg" alt="2,6 s · caída, caixa vermelha" loading="lazy" decoding="async" width="640" height="360"><figcaption>2,6 s · caída, caixa vermelha</figcaption></figure><figure><img src="../../../assets/projects/fall-detection-alert/step-3.jpg" alt="4,2 s · faixa de alerta aberta" loading="lazy" decoding="async" width="640" height="360"><figcaption>4,2 s · faixa de alerta aberta</figcaption></figure></div>
 <div class="scroll-x"><table class="data-table"><thead><tr><th>Execução</th><th>Acertos</th><th>Não detectadas</th><th>Alarmes falsos</th><th>Atraso do alerta</th></tr></thead><tbody><tr><td data-label="Execução">imgsz 1280, conf 0,30 (execução publicada, versões atuais das bibliotecas)</td><td data-label="Acertos"><b>9 / 9</b></td><td data-label="Não detectadas">0</td><td data-label="Alarmes falsos">0</td><td data-label="Atraso do alerta">1,5–2,6 s (uma tardia em +4,0 s)</td></tr><tr><td data-label="Execução">código anterior (antes da proteção contra troca de ID), mesmas configurações e versões</td><td data-label="Acertos">7 / 9</td><td data-label="Não detectadas">2</td><td data-label="Alarmes falsos">0</td><td data-label="Atraso do alerta">não tabelado</td></tr><tr><td data-label="Execução">imgsz 1280, conf 0,35 (execução anterior, versões antigas das bibliotecas)</td><td data-label="Acertos">8 / 9</td><td data-label="Não detectadas">1</td><td data-label="Alarmes falsos">0</td><td data-label="Atraso do alerta">1,5–2,6 s (uma marginal em +4,2 s)</td></tr><tr><td data-label="Execução">imgsz 640, conf 0,35 (execução anterior, versões antigas das bibliotecas)</td><td data-label="Acertos">6 / 9</td><td data-label="Não detectadas">3</td><td data-label="Alarmes falsos">0</td><td data-label="Atraso do alerta">1,5–2,4 s</td></tr></tbody></table></div>
 <p class="note">Compilação: oito quedas do GMDCSA24 (três pessoas, dia e noite, quedas laterais, para frente e para trás) e uma queda externa na neve. A execução publicada usa as versões de bibliotecas fixadas em constraints.txt; com o código anterior essas versões davam 7 / 9, porque uma pessoa nova num corte brusco era ligada ao alerta aberto da pessoa anterior. Medição própria em uma compilação, não é uma validação.</p>
 <h3 class="sub">Vídeos mais difíceis: escorregões no gelo</h3>
 <p>Clipes de campainha e de celular na mão, pessoas pequenas, vídeo vertical e neve. Com <code>--model yolo26s-pose.pt --conf 0.20</code> (além do filtro por pose e do reparo de troca de ID, ambos ativos por padrão), os três escorregões geram alerta, e cada alerta se encerra até 2 s depois de a pessoa sair da tela.</p>
-<figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/fall-detection-alert/demo-ice.mp4" poster="../../../assets/projects/fall-detection-alert/demo-ice.jpg" muted loop playsinline preload="none" aria-label="Gravação de tela: fall-alert roda em três escorregões no gelo; cada queda recebe a faixa vermelha FALL ALERT."></video></div><figcaption>Gravado na CPU de um notebook, processamento acelerado. Imagens de terceiros, de uma compilação pública de escorregões no gelo.</figcaption></figure>
+<figure class="demo"><div class="demo-frame"><video src="../../../assets/projects/fall-detection-alert/demo-ice.mp4" poster="../../../assets/projects/fall-detection-alert/demo-ice.jpg" width="1440" height="1080" controls muted loop playsinline preload="none" aria-label="Gravação de tela: fall-alert roda em três escorregões no gelo; cada queda recebe a faixa vermelha FALL ALERT."></video></div><figcaption>Gravado na CPU de um notebook, processamento acelerado. Imagens de terceiros, de uma compilação pública de escorregões no gelo.</figcaption></figure>
 <div class="scroll-x"><table class="data-table"><thead><tr><th>Modelo de pose</th><th>imgsz</th><th>conf</th><th>Alertas (3 quedas)</th></tr></thead><tbody><tr><td data-label="Modelo de pose">yolo11n-pose (padrão)</td><td data-label="imgsz">640</td><td data-label="conf">0,30</td><td data-label="Alertas (3 quedas)">1 / 3</td></tr><tr><td data-label="Modelo de pose"><b>yolo26s-pose</b></td><td data-label="imgsz"><b>640</b></td><td data-label="conf"><b>0,20</b></td><td data-label="Alertas (3 quedas)"><b>3 / 3</b></td></tr><tr><td data-label="Modelo de pose">yolo26s-pose</td><td data-label="imgsz">1280</td><td data-label="conf">0,20</td><td data-label="Alertas (3 quedas)">2 / 3</td></tr><tr><td data-label="Modelo de pose">yolo26m-pose</td><td data-label="imgsz">640</td><td data-label="conf">0,20</td><td data-label="Alertas (3 quedas)">1 / 3</td></tr></tbody></table></div>
 <p class="note">Trocar para o modelo mais novo, o yolo26s-pose, foi o maior ganho em vídeos pequenos e de celular: ele mantém a pessoa caída no chão detectada por muito mais tempo que o modelo nano.</p>
 
 </div></section><section class="section" id="s3"><div class="section-label">Como rodar</div><div>
 <h2><span class="sec-n">03</span>Três passos para testar</h2>
-<div class="terminal" data-tabs><div class="terminal-bar"><span>instalação</span><span class="os-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copiar</button></div><pre data-pane="0"><code>git clone https://github.com/karemdm/fall-detection-alert.git
+<div class="terminal" data-tabs><div class="terminal-bar"><span>instalação</span><span class="os-tabs" role="tablist" aria-label="Sistema operacional"><button type="button" role="tab" id="tab-0" aria-controls="pane-0" aria-selected="true" data-tab="0">Linux / macOS</button><button type="button" role="tab" id="tab-1" aria-controls="pane-1" aria-selected="false" data-tab="1">Windows · PowerShell</button><button type="button" role="tab" id="tab-2" aria-controls="pane-2" aria-selected="false" data-tab="2">Windows · cmd</button></span><button type="button" class="copy" data-copy>Copiar</button></div><pre role="tabpanel" id="pane-0" aria-labelledby="tab-0" data-pane="0"><code>git clone https://github.com/karemdm/fall-detection-alert.git
 cd fall-detection-alert
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e .</code></pre><pre data-pane="1" hidden><code>git clone https://github.com/karemdm/fall-detection-alert.git
+pip install -e .</code></pre><pre role="tabpanel" id="pane-1" aria-labelledby="tab-1" data-pane="1" hidden><code>git clone https://github.com/karemdm/fall-detection-alert.git
 cd fall-detection-alert
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-pip install -e .</code></pre><pre data-pane="2" hidden><code>git clone https://github.com/karemdm/fall-detection-alert.git
+pip install -e .</code></pre><pre role="tabpanel" id="pane-2" aria-labelledby="tab-2" data-pane="2" hidden><code>git clone https://github.com/karemdm/fall-detection-alert.git
 cd fall-detection-alert
 python -m venv .venv
 .venv\Scripts\activate.bat
@@ -207,7 +213,7 @@ pip install -e .</code></pre></div><div class="terminal"><div class="terminal-ba
 <h2><span class="sec-n">04</span>Por que foi construído assim</h2>
 <div class="grid"><article class="card"><h3>Regras em vez de um classificador treinado</h3><p>Cada limiar tem significado físico e pode ser ajustado pela linha de comando, e cada alerta pode ser explicado pelo traço. Não é preciso um dataset de quedas para começar.</p></article><article class="card"><h3>Tempo de confirmação</h3><p>O alerta exige a postura deitada por 1,0 s, tolerando pequenas interrupções. Isso elimina alarmes ao abaixar, amarrar o sapato ou sentar rápido.</p></article><article class="card"><h3>Velocidade em alturas do corpo</h3><p>Normalizar a velocidade do quadril pela altura da pessoa faz o mesmo limiar funcionar perto ou longe da câmera.</p></article><article class="card"><h3>Degradação controlada</h3><p>Quando ombros ou quadril não aparecem, a proporção da caixa assume, então a oclusão não silencia o detector.</p></article><article class="card"><h3>Objeto não é pessoa</h3><p>Uma trilha só pode cair depois de mostrar uma pose de corpo (6 pontos-chave confiáveis) em algum frame. Lixeiras, casacos e sombras detectados como pessoa nunca mostram, então suas caixas largas não geram mais alertas.</p></article><article class="card"><h3>Reparo de troca de ID</h3><p>Na queda a caixa passa de alta para larga e o rastreador costuma criar um ID novo. Uma trilha nova que surge a até uma altura de corpo de outra perdida há pouco continua o estado e o alerta dela, a menos que a perdida estivesse em pé ou a nova não seja inclinada nem larga, então uma pessoa nova que entra começa do zero.</p></article></div>
 </div></section>
-  <nav class="next-project"><a href="../../../pt/#projects">← Todos os projetos</a><a href="../pedestrian-vehicle-proximity-alert/">Próximo projeto: Pedestrian-Vehicle Proximity Alert →</a></nav>
+  <nav class="next-project" aria-label="Mais projetos"><a href="../../../pt/#projects">← Todos os projetos</a><a href="../pedestrian-vehicle-proximity-alert/">Próximo projeto: Pedestrian-Vehicle Proximity Alert →</a></nav>
 </main>
 <footer>
   <div class="container">
@@ -218,19 +224,45 @@ pip install -e .</code></pre></div><div class="terminal"><div class="terminal-ba
 (function(){
   var root=document.documentElement,btns=document.querySelectorAll('.theme-switch button');
   function apply(c){root.dataset.theme=c;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.choice===c))})}
-  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice)})});
+  btns.forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem('kdm.theme',b.dataset.choice)}catch(e){}apply(b.dataset.choice);
+    btns.forEach(function(x){if(x!==b)x.focus()})})});  /* the pressed button is hidden by CSS: keep keyboard focus on the visible one */
   apply(root.dataset.theme||'light');
   document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
     var code=b.closest('.terminal').querySelector('pre:not([hidden]) code').innerText;
     (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(function(){var t=b.textContent;b.textContent='Copiado';setTimeout(function(){b.textContent=t},1400)}).catch(function(){});
   })});
-  document.querySelectorAll('[data-tabs]').forEach(function(box){box.querySelectorAll('[data-tab]').forEach(function(t){t.addEventListener('click',function(){
-    box.querySelectorAll('[data-tab]').forEach(function(x){x.setAttribute('aria-selected',String(x===t))});
-    box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
-  })})});
+  document.querySelectorAll('[data-tabs]').forEach(function(box){
+    var tabs=[].slice.call(box.querySelectorAll('[data-tab]'));
+    function select(t,focus){
+      tabs.forEach(function(x){x.setAttribute('aria-selected',String(x===t));x.tabIndex=x===t?0:-1});
+      box.querySelectorAll('[data-pane]').forEach(function(p){p.hidden=p.dataset.pane!==t.dataset.tab});
+      if(focus)t.focus();
+    }
+    tabs.forEach(function(t,i){
+      t.tabIndex=i===0?0:-1;
+      t.addEventListener('click',function(){select(t)});
+      t.addEventListener('keydown',function(e){
+        var j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+        if(j===undefined)return;
+        e.preventDefault();select(tabs[(j+tabs.length)%tabs.length],true);
+      });
+    });
+  });
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pt=document.documentElement.lang.indexOf('pt')===0?['Pausar vídeo','Reproduzir vídeo','Pausar','Reproduzir']:['Pause video','Play video','Pause','Play'];
+  document.querySelectorAll('video').forEach(function(v){
+    v.removeAttribute('autoplay');
+    if(!still)v.controls=false;  /* reduced motion keeps the native controls and never autoplays */
+    var b=document.createElement('button');b.type='button';b.className='vid-toggle';
+    function sync(){var p=v.paused;b.textContent=p?pt[3]:pt[2];b.setAttribute('aria-label',p?pt[1]:pt[0])}
+    b.addEventListener('click',function(){if(v.paused){v.dataset.manual='';v.play().catch(function(){})}else{v.dataset.manual='paused';v.pause()}});
+    v.addEventListener('play',sync);v.addEventListener('pause',sync);sync();
+    v.parentNode.appendChild(b);
+  });
   var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){
-    if(e.target.tagName==='VIDEO'){e.isIntersecting?e.target.play().catch(function(){}):e.target.pause()}
-    else if(e.isIntersecting){e.target.classList.add('is-seen');io.unobserve(e.target)}
+    var v=e.target;
+    if(v.tagName==='VIDEO'){if(!still){if(e.isIntersecting){if(v.dataset.manual!=='paused')v.play().catch(function(){})}else v.pause()}}
+    else if(e.isIntersecting){v.classList.add('is-seen');io.unobserve(v)}
   })},{threshold:.2}):null;
   document.querySelectorAll('video,.fig,.frames figure,.stats div').forEach(function(el){if(io){if(el.tagName!=='VIDEO')el.classList.add('reveal');io.observe(el)}});
 })();
