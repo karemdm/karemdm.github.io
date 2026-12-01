@@ -133,6 +133,7 @@ p{margin:0 0 14px}
 .links{margin:auto 0 0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .links .link{margin:0}
 .card-thumb{display:block;width:100%;max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:3px;border:1px solid var(--line);background:var(--bg)}
+.card-thumb[data-fit=whole]{aspect-ratio:auto}  /* side-by-side output: show the whole frame, not a crop */
 .grid:has(.card-thumb){grid-template-columns:minmax(0,1fr)}
 .grid .card:has(.card-thumb){display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:auto auto auto auto 1fr;column-gap:32px}
 .grid .card:has(.card-thumb)>*{grid-column:1}
