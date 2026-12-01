@@ -178,7 +178,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>OCR</span><span>CLI · web UI · Docker</span></p>
           <h3><a class="card-title" href="projects/nutrilabel-ocr/">NutriLabel OCR</a></h3>
           <p>Turns a photo of a food package into structured nutrition data. Fifteen interchangeable OCR engines, from Tesseract and PaddleOCR to vision-language OCR models such as olmOCR and GLM-OCR, feed a layout-aware extractor that handles per-100 g and per-serving columns, EU and US formats, 15+ languages and rotated photos. Nutritional sanity rules catch typical OCR slips, and every engine is compared on a benchmark of real Open Food Facts photos. Includes a CLI, a local web interface, a Python API and Docker.</p>
-          <figure class="flow"><figcaption>Fig. 01 · pipeline</figcaption><ol><li>Package photo</li><li>OCR engine (1 of 15)</li><li>Layout-aware extractor</li><li>Nutrition sanity rules</li><li>Structured nutrients</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/nutrilabel-ocr/thumb.jpg" alt="Demo of NutriLabel OCR" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>PaddleOCR</li><li>Tesseract</li><li>Surya / docTR / EasyOCR</li><li>Vision-language OCR</li><li>Transformers</li><li>Docker</li></ul>
           <p class="links"><a class="link" href="projects/nutrilabel-ocr/">Project page →</a><a class="link" href="https://github.com/karemdm/nutrilabel-ocr" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -186,7 +186,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Video analytics</span><span>Streamlit app · CLI</span></p>
           <h3><a class="card-title" href="projects/ppe-compliance-vlm/">PPE Compliance VLM</a></h3>
           <p>Checks personal protective equipment in video. Paired-class YOLO models detect each item as worn or not worn (hardhat, vest, gloves, goggles, mask), a tracker follows each worker, and a 3-second majority vote confirms violations before a box turns red, filtering out flicker. A vision-language model (SmolVLM or Idefics2) then double-checks each flagged worker's crop, for human review.</p>
-          <figure class="flow"><figcaption>Fig. 02 · pipeline</figcaption><ol><li>Video</li><li>YOLO PPE (worn / not worn)</li><li>ByteTrack per worker</li><li>3 s majority vote</li><li>VLM crop check</li><li>Violation report</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/ppe-compliance-vlm/thumb.jpg" alt="Demo of PPE Compliance VLM" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>Ultralytics YOLOv8 / YOLO26</li><li>ByteTrack</li><li>SmolVLM / Idefics2</li><li>Streamlit</li><li>OpenCV</li></ul>
           <p class="links"><a class="link" href="projects/ppe-compliance-vlm/">Project page →</a><a class="link" href="https://github.com/karemdm/ppe-compliance-vlm" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -194,7 +194,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Video analytics</span><span>CLI</span></p>
           <h3><a class="card-title" href="projects/fall-detection-alert/">Fall Detection Alert</a></h3>
           <p>Raises alerts when a person falls in video. YOLO11-pose keypoints and tracking feed a per-person state machine (upright, falling, fallen, alert) driven by torso angle, body aspect ratio and hip velocity, with a hold time to avoid false alarms. Tested on a mix of GMDCSA24 falls and outdoor clips; no training needed and it runs on CPU.</p>
-          <figure class="flow"><figcaption>Fig. 03 · pipeline</figcaption><ol><li>Video</li><li>YOLO11-pose keypoints</li><li>ByteTrack</li><li>Per-person state machine</li><li>Fall alert</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/fall-detection-alert/thumb.jpg" alt="Demo of Fall Detection Alert" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>Ultralytics YOLO11-pose</li><li>ByteTrack</li><li>OpenCV</li></ul>
           <p class="links"><a class="link" href="projects/fall-detection-alert/">Project page →</a><a class="link" href="https://github.com/karemdm/fall-detection-alert" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -202,7 +202,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Video analytics</span><span>Desktop setup · CLI</span></p>
           <h3><a class="card-title" href="projects/pedestrian-vehicle-proximity-alert/">Pedestrian-Vehicle Proximity Alert</a></h3>
           <p>Raises alerts when pedestrians get close to cars, buses or trucks in video. It combines YOLO tracking with Depth Anything V2 monocular depth: a 2D distance gate scaled by person height, a relative depth gate, a time-window vote per person, and filtering of cyclists, motorcyclists and people inside vehicles.</p>
-          <figure class="flow"><figcaption>Fig. 04 · pipeline</figcaption><ol><li>Video</li><li>YOLO tracking + Depth Anything V2</li><li>Rider and occupant filter</li><li>2D + depth gates</li><li>Time-window vote</li><li>Proximity alert</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/pedestrian-vehicle-proximity-alert/thumb.jpg" alt="Demo of Pedestrian-Vehicle Proximity Alert" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>Ultralytics YOLO</li><li>Depth Anything V2</li><li>Transformers</li><li>OpenCV</li><li>Tkinter</li></ul>
           <p class="links"><a class="link" href="projects/pedestrian-vehicle-proximity-alert/">Project page →</a><a class="link" href="https://github.com/karemdm/pedestrian-vehicle-proximity-alert" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -210,7 +210,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Video analytics</span><span>Desktop launcher · CLI</span></p>
           <h3><a class="card-title" href="projects/directional-line-crossing-counter/">Directional Line-Crossing Counter</a></h3>
           <p>Counts people and vehicles that cross lines drawn by the user on the video, separated by direction (IN/OUT). Crossings use a strict segment-intersection test on tracked trajectories, each ID is counted once per line, and faces can optionally be blurred in the output.</p>
-          <figure class="flow"><figcaption>Fig. 05 · pipeline</figcaption><ol><li>Video + drawn lines</li><li>YOLOv8 + BoT-SORT</li><li>Optional face blur</li><li>Segment intersection</li><li>IN / OUT counts</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/directional-line-crossing-counter/thumb.jpg" alt="Demo of Directional Line-Crossing Counter" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>Ultralytics YOLOv8</li><li>BoT-SORT</li><li>OpenCV</li><li>Tkinter</li></ul>
           <p class="links"><a class="link" href="projects/directional-line-crossing-counter/">Project page →</a><a class="link" href="https://github.com/karemdm/directional-line-crossing-counter" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -218,7 +218,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Video analytics</span><span>CLI</span></p>
           <h3><a class="card-title" href="projects/crowd-heatmap-analytics/">Crowd Heatmap Analytics</a></h3>
           <p>Builds a decaying spatial heatmap of where people walk, side by side with the tracking view, and reports current occupancy, peak occupancy and the number of unique track IDs. Useful for studying flow and hotspots in public spaces.</p>
-          <figure class="flow"><figcaption>Fig. 06 · pipeline</figcaption><ol><li>Video</li><li>YOLO + ByteTrack</li><li>Decaying heatmap</li><li>Occupancy &amp; peaks</li><li>Side-by-side video</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/crowd-heatmap-analytics/thumb.jpg" alt="Demo of Crowd Heatmap Analytics" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>Ultralytics YOLO</li><li>ByteTrack</li><li>OpenCV</li><li>NumPy</li></ul>
           <p class="links"><a class="link" href="projects/crowd-heatmap-analytics/">Project page →</a><a class="link" href="https://github.com/karemdm/crowd-heatmap-analytics" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -226,7 +226,6 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Medical imaging</span><span>Jupyter notebooks</span></p>
           <h3>Lung Opacity Localization</h3>
           <p>Experiments on localizing lung opacities in chest X-rays using YOLOv5 and YOLOX detectors fused with Weighted Boxes Fusion, plus a transfer-learning CNN classifier. Includes preprocessing, training, ensemble and mAP evaluation notebooks. Companion code for the article published in <em>Big Data and Cognitive Computing</em> (2024). Research code, not for clinical use.</p>
-          <figure class="flow"><figcaption>Fig. 07 · pipeline</figcaption><ol><li>Chest X-ray</li><li>Preprocessing</li><li>YOLOv5 · YOLOX</li><li>Weighted Boxes Fusion</li><li>Opacity boxes + mAP</li></ol></figure>
           <ul class="chips"><li>Python</li><li>TensorFlow/Keras</li><li>PyTorch</li><li>YOLOv5</li><li>YOLOX</li><li>ensemble-boxes</li><li>pandas</li><li>OpenCV</li><li>pydicom</li><li>Jupyter</li></ul>
           <p class="links"><a class="link" href="https://github.com/karemdm/lung-opacity-localization" rel="noopener">View code &rarr;</a><a class="link" href="https://doi.org/10.3390/bdcc8080084" rel="noopener">Paper · BDCC 2024 &rarr;</a></p>
         </article>
@@ -234,7 +233,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Video analytics</span><span>CLI</span></p>
           <h3><a class="card-title" href="projects/small-person-pose-yolov8/">Small Person Pose (YOLOv8)</a></h3>
           <p>Experiments in detecting small people and estimating their pose in high-resolution video using YOLOv8. It compares overlapping sliding-window inference with NMS merging and a detect-then-crop two-stage approach, with optional SORT tracking. On a dense night crossing filmed from above, plain YOLOv8n-pose finds almost no one; tiling finds about 15 people per frame, and the two-stage pipeline about 50 (about 100 with a larger detector input).</p>
-          <figure class="flow"><figcaption>Fig. 08 · pipeline</figcaption><ol><li>High-res video</li><li>Tiles, or detector + crops</li><li>YOLOv8 pose per tile or crop</li><li>Merge into the frame</li><li>Skeletons (+ SORT IDs)</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/small-person-pose-yolov8/thumb.jpg" alt="Demo of Small Person Pose (YOLOv8)" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>PyTorch</li><li>Ultralytics YOLOv8</li><li>SAHI</li><li>OpenCV</li><li>NumPy</li><li>SORT</li><li>FilterPy</li></ul>
           <p class="links"><a class="link" href="projects/small-person-pose-yolov8/">Project page →</a><a class="link" href="https://github.com/karemdm/small-person-pose-yolov8" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -242,7 +241,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Video analytics</span><span>CLI</span></p>
           <h3><a class="card-title" href="projects/yolo-opencv-tracking/">YOLO + OpenCV Tracking</a></h3>
           <p>A Python tool that detects people in video with an Ultralytics YOLO model and follows them across frames using one of seven OpenCV trackers. Detections are matched to tracks by bounding-box IoU, and the output video shows each track with a persistent ID. Thresholds and track lifetime are exposed as command-line arguments. On a 20-second clip of a busy street crossing, it draws about 11 tracked people per frame with 35 IDs in total.</p>
-          <figure class="flow"><figcaption>Fig. 09 · pipeline</figcaption><ol><li>Video</li><li>OpenCV trackers predict (1 of 7 types)</li><li>YOLO person detection</li><li>IoU matching + re-init</li><li>Video with IDs</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/yolo-opencv-tracking/thumb.jpg" alt="Demo of YOLO + OpenCV Tracking" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python</li><li>OpenCV</li><li>NumPy</li><li>Ultralytics YOLO</li></ul>
           <p class="links"><a class="link" href="projects/yolo-opencv-tracking/">Project page →</a><a class="link" href="https://github.com/karemdm/yolo-opencv-tracking" rel="noopener">View code &rarr;</a></p>
         </article>
@@ -250,7 +249,7 @@ document.documentElement.dataset.theme=c;})();
           <p class="card-meta"><span>Tools</span><span>Desktop app</span></p>
           <h3><a class="card-title" href="projects/video-frame-picker/">Video Frame Picker</a></h3>
           <p>Two small desktop tools for picking frames. A video player built with OpenCV and Tkinter steps through a video and saves the current frame as JPEG. An image viewer built with Pillow lets you browse a folder of images and copy the selected ones to an output folder.</p>
-          <figure class="flow"><figcaption>Fig. 10 · pipeline</figcaption><ol><li>Video or image folder</li><li>Tkinter viewer</li><li>Pick frames</li><li>Saved JPEGs</li></ol></figure>
+          <img class="card-thumb" src="assets/projects/video-frame-picker/thumb.jpg" alt="Demo of Video Frame Picker" width="720" height="450" loading="lazy">
           <ul class="chips"><li>Python 3</li><li>OpenCV</li><li>Tkinter</li><li>Pillow</li><li>unidecode</li></ul>
           <p class="links"><a class="link" href="projects/video-frame-picker/">Project page →</a><a class="link" href="https://github.com/karemdm/video-frame-picker" rel="noopener">View code &rarr;</a></p>
         </article>
