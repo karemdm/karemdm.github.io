@@ -26,6 +26,8 @@ user32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctyp
 HWND_TOPMOST = -1
 SWP_SHOWWINDOW = 0x0040
 SWP_NOSIZE = 0x0001
+SWP_NOMOVE = 0x0002
+SWP_NOACTIVATE = 0x0010
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 
 
@@ -84,6 +86,19 @@ def place(win, x, y, w=None, h=None, topmost=True):
     user32.SetWindowPos(win._hWnd, HWND_TOPMOST if topmost else 0, x, y, w or 0, h or 0, flags)
 
 
+def raise_all(wins):
+    """Put the windows back on top of the backdrop without moving, resizing or focusing them.
+
+    Args:
+        wins: pygetwindow windows to raise, in order (the last one ends up on top).
+    """
+    for win in wins:
+        try:
+            user32.SetWindowPos(win._hWnd, HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE)
+        except Exception:
+            pass
+
+
 def find(title, timeout=120):
     end = time.time() + timeout
     while time.time() < end:
@@ -132,6 +147,7 @@ def main(cfg_path):
     time.sleep(1.0)
 
     consoles = {}
+    placed = {}
     for c in cfg["consoles"]:
         subprocess.Popen(["conhost.exe", "cmd", "/k", "title %s& prompt %s$G$S& color %s& %scls" % (c["title"], c.get("prompt", c["title"]), c.get("color", "0F"), (c["init"] + "& ") if c.get("init") else "")],
                          cwd=c["cwd"], creationflags=subprocess.CREATE_NEW_CONSOLE)
@@ -140,6 +156,7 @@ def main(cfg_path):
         place(win, sx + x, sy + y, w, h)
         consoles[c["title"]] = win
     time.sleep(1.0)
+    raise_all(list(consoles.values()))  # the backdrop may have become topmost after the consoles were placed
 
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     rec = subprocess.Popen([ffmpeg, "-y", "-loglevel", "error", "-f", "gdigrab", "-framerate", str(cfg.get("fps", 20)),
@@ -155,17 +172,32 @@ def main(cfg_path):
           if kind == "type":
               win = consoles[step["console"]]
               mark("type:" + step.get("label", "")); print("step", step.get("label"), flush=True)
+              raise_all([win])
               console_type(win, step["text"], step.get("interval", 0.035), step.get("enter", True))
           elif kind == "window":
               win = find(step["title"], step.get("timeout", 300))
               mark("window:" + step["title"])
               x, y, *size = step["rect"]  # [x, y] keeps the window's own size
               place(win, sx + x, sy + y, *size)
+              placed[step["title"]] = (sx + x, sy + y, *size)
           elif kind == "wait_gone":
               end = time.time() + step.get("timeout", 900)
               last_key = time.time()
+              last_raise = 0.0
               while time.time() < end and gw.getWindowsWithTitle(step["title"]):
                   time.sleep(0.3)
+                  if time.time() - last_raise > 2 and step["title"] in placed:
+                      # keep the demo window and the consoles above the backdrop, and put a window that was
+                      # re-created (new handle, default position) back where the scenario placed it
+                      try:
+                          win = find(step["title"], 1)
+                          px, py, *psize = placed[step["title"]]
+                          if (win.left, win.top) != (px, py):
+                              place(win, px, py, *psize)
+                          raise_all(list(consoles.values()) + [win])
+                      except Exception:
+                          pass
+                      last_raise = time.time()
                   if time.time() - last_key > 30:
                       keep_awake()
                       last_key = time.time()
