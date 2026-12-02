@@ -15,6 +15,7 @@ ap.add_argument("out")
 ap.add_argument("segments", nargs="+")
 ap.add_argument("--width", type=int, default=0, help="output width; 0 keeps the native size")
 ap.add_argument("--fps", type=int, default=20)
+ap.add_argument("--crop", default="", help="w:h:x:y region of the raw to keep (applied before scaling)")
 ap.add_argument("--crf", type=int, default=20)
 ap.add_argument("--poster", type=float, default=None, help="time in the OUTPUT video for the poster frame")
 a = ap.parse_args()
@@ -26,7 +27,7 @@ for i, seg in enumerate(a.segments):
     sp = float(speed)
     parts.append("[0:v]trim=start=%.3f:end=%.3f,setpts=(PTS-STARTPTS)/%.4f,fps=%d[v%d]" % (s, e, sp, a.fps, i))
     labels.append("[v%d]" % i)
-scale = ",scale=%d:-2:flags=lanczos" % a.width if a.width else ""
+scale = (",crop=" + a.crop if a.crop else "") + (",scale=%d:-2:flags=lanczos" % a.width if a.width else "")
 graph = ";".join(parts) + ";" + "".join(labels) + "concat=n=%d:v=1:a=0%s[out]" % (len(labels), scale)
 ff = imageio_ffmpeg.get_ffmpeg_exe()
 subprocess.run([ff, "-loglevel", "error", "-y", "-i", a.raw, "-filter_complex", graph, "-map", "[out]",

@@ -50,18 +50,9 @@
    "name": "preview"
   },
   {
-   "do": "sleep",
-   "s": 150
-  },
-  {
-   "do": "key",
-   "title": "Processing - Press 'Q' to Stop",
-   "key": "q"
-  },
-  {
    "do": "wait_gone",
    "title": "Processing - Press 'Q' to Stop",
-   "timeout": 120
+   "timeout": 3600
   },
   {
    "do": "sleep",
@@ -78,5 +69,6 @@
    "s": 3.0
   }
  ],
- "tail": 1.5
+ "tail": 1.5,
+ "backdrop_on_top": true
 }

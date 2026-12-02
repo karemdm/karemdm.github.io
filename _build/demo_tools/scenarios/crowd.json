@@ -1,10 +1,10 @@
 {
  "output": "C:/Users/KAREMDAIANEMARCOMINI/Desktop/portfolio-demos/recordings/crowd-raw.mkv",
  "stage": [
-  240,
+  80,
   40,
-  1440,
-  1080
+  1760,
+  800
  ],
  "fps": 20,
  "backdrop": "#1b1c1e",
@@ -14,9 +14,9 @@
    "cwd": "C:\\Users\\KAREMDAIANEMARCOMINI\\Desktop\\portfolio-demos\\crowd-heatmap-analytics",
    "rect": [
     0,
-    840,
-    1440,
-    240
+    544,
+    1760,
+    256
    ],
    "color": "0F",
    "prompt": "crowd-heatmap-analytics",
@@ -38,10 +38,8 @@
    "do": "window",
    "title": "Tracking & Heatmap",
    "rect": [
-    0,
-    0,
-    1440,
-    840
+    6,
+    0
    ],
    "timeout": 600
   },
@@ -50,18 +48,9 @@
    "name": "preview"
   },
   {
-   "do": "sleep",
-   "s": 150
-  },
-  {
-   "do": "key",
-   "title": "Tracking & Heatmap",
-   "key": "q"
-  },
-  {
    "do": "wait_gone",
    "title": "Tracking & Heatmap",
-   "timeout": 120
+   "timeout": 3600
   },
   {
    "do": "sleep",
@@ -78,5 +67,6 @@
    "s": 3.0
   }
  ],
- "tail": 1.5
+ "tail": 1.5,
+ "backdrop_on_top": true
 }
